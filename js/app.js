@@ -35,6 +35,7 @@
     P.iniciarRecursos();
     P.actualizarLogros();
     P.actualizarRed();
+    if (typeof P.comprobarRedReal === 'function') { P.comprobarRedReal(true); }
     window.addEventListener('hashchange', enrutar);
     window.addEventListener('online', P.actualizarRed);
     window.addEventListener('offline', P.actualizarRed);
@@ -90,7 +91,6 @@
       estadoRed.addEventListener('click', P.alternarModoOffline);
       P.actualizarRed();
     }
-    /* La rockola se prepara aunque no se visite, para el mini reproductor */
     P.salas.rockola();
     renderizadas.rockola = true;
   }
@@ -158,7 +158,6 @@
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
     });
 
-    /* Lista alternativa (accesible y cómoda en el celular) */
     var lista = P.$('#planta-lista');
     lista.innerHTML = '';
     (P.datos.salas || []).forEach(function (s) {
