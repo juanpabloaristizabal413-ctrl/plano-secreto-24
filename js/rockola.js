@@ -257,6 +257,3 @@
     reproducir: function (id) { var c = P.cancion(id); if (c) { mostrar(c.id); alternar(c); } }
   };
 })();
-```[cite: 13]
-
-Cuando hagas commit de `js/rockola.js`, avísame y te paso el último: **`js/app.js`**.
