@@ -68,7 +68,7 @@
     }
 
     var audio = new Audio();
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     audio.src = src;
 
     var ui = { btn: btn, relleno: relleno, tiempo: tiempo, estado: estado };
@@ -92,9 +92,29 @@
     });
 
     audio.addEventListener('error', function () {
-      btn.textContent = '▶ Escuchar';
-      btn.setAttribute('aria-pressed', 'false');
-      estado.textContent = 'Audio no disponible por ahora';
+      var urlAbs = new URL(P.ruta(src), location.href).href;
+      if ('caches' in window && !audio.dataset.reintentoCache) {
+        audio.dataset.reintentoCache = '1';
+        caches.match(urlAbs, { ignoreSearch: true }).then(function (resp) {
+          if (resp) {
+            return resp.blob().then(function (bl) {
+              audio.src = URL.createObjectURL(bl);
+              estado.textContent = '';
+            });
+          }
+          btn.textContent = '▶ Escuchar';
+          btn.setAttribute('aria-pressed', 'false');
+          estado.textContent = 'Audio no disponible por ahora';
+        }).catch(function () {
+          btn.textContent = '▶ Escuchar';
+          btn.setAttribute('aria-pressed', 'false');
+          estado.textContent = 'Audio no disponible por ahora';
+        });
+      } else {
+        btn.textContent = '▶ Escuchar';
+        btn.setAttribute('aria-pressed', 'false');
+        estado.textContent = 'Audio no disponible por ahora';
+      }
       if (audioActivo === audio) { audioActivo = null; uiActiva = null; }
     });
 
@@ -212,7 +232,6 @@
     var cupones = P.datos.cupones || [];
     var abiertos = cupones.filter(function (c) { return P.estado.cupones[c.id]; }).length;
 
-    /* Cerradura de códigos */
     var campo = P.el('input', { class: 'campo mono', type: 'text', maxlength: '20', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'CÓDIGO', 'aria-label': 'Código secreto' });
     cont.appendChild(P.el('section', { class: 'cerradura lamina' }, [
       P.el('div', { class: 'cerradura-ico', html: P.arte.icono('candado') }),
@@ -225,7 +244,6 @@
       ])
     ]));
 
-    /* Cupones */
     cont.appendChild(P.el('div', { class: 'seccion-titulo' }, [
       P.el('p', { class: 'cota izq', text: 'Vales firmados · ' + abiertos + ' / ' + cupones.length + ' abiertos' }),
       P.el('h3', { text: 'Cupones' })
@@ -234,7 +252,6 @@
     cupones.forEach(function (c) { grilla.appendChild(cupon(c)); });
     cont.appendChild(grilla);
 
-    /* Sobres sellados (solo se abren sin señal) */
     cont.appendChild(P.el('div', { class: 'seccion-titulo' }, [
       P.el('p', { class: 'cota izq', text: '6 sobres lacrados' }),
       P.el('h3', { text: 'Ábreme cuando…' }),
@@ -243,9 +260,6 @@
     var caja = P.el('div', {});
     P.sobresLacrados(caja, P.modoOffline() || P.estado.vistaPreviaOffline);
     cont.appendChild(caja);
-
-    /* Apartado de audios y notas de voz oculto para evitar spoilers */
-    // cont.appendChild(seccionAudios());
   };
 
   P.salas.refrescarSobres = function () { if (P.salaActual === 'sobres') { P.salas.sobres(); } };
@@ -394,7 +408,6 @@
     });
     if (nav.escenas && nav.escenas[0]) { mostrarEscena(nav.escenas[0].id); }
 
-    /* Sello de medianoche */
     var medianoche = P.fecha(cfg.medianocheNavidad) || new Date(new Date().getFullYear(), 11, 25, 0, 0, 0);
     var caja = P.el('section', { class: 'medianoche lamina' });
     cont.appendChild(caja);
@@ -479,3 +492,6 @@
     cont.appendChild(P.el('p', { class: 'suave italica centro', style: 'margin-top:1rem', text: g.nota || '' }));
   };
 })();
+```[cite: 13]
+
+Cuando hagas commit de `js/sobres.js`, dime y te paso **`js/rockola.js`**.
