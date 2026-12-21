@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora del Arquitecto · Soluciones del Plano</title>
+  <style>
+    :root {
+      --bg: #12090c; --panel: #1c0e13; --panel-2: #261219;
+      --line: #54202e; --ink: #f7ecef; --muted: #cbb4ba;
+      --accent: #e06c88; --ok: #8ce0b3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #251018 0%, var(--bg) 60%);
+      color: var(--ink); line-height: 1.55;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 26px 18px 64px; }
+    .topbar, .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .btn {
+      background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+      padding: 9px 14px; border-radius: 8px; text-decoration: none; font-size: 14px; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    input[type="search"] {
+      flex: 1 1 260px; padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 8px; color: #ffd4de; }
+    .split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+    .explain-box {
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 13px;
+    }
+    .explain-box strong { color: #ffd4de; display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: .02em; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+    h2 { margin: 26px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    code { background: var(--panel-2); padding: 2px 7px; border-radius: 5px; color: var(--ok); }
+    .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); margin-right: 6px; color: #ffc5d2; }
+    textarea {
+      width: 100%; min-height: 120px; border-radius: 8px; border: 1px solid var(--line);
+      background: #12090c; color: var(--ink); padding: 10px; font-family: ui-monospace, monospace;
+    }
+    .err { border-color: #c44560; background: #2b1017; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="btn" id="btn-volver" href="./index.html">← Volver al Plano</a>
+      <button class="btn" id="btn-reload" type="button">Reintentar plano.json</button>
+      <button class="btn" id="btn-copy" type="button">Copiar chuleta</button>
+    </div>
+
+    <h1>Bitácora del Arquitecto</h1>
+    <p style="color:var(--muted)">Todo lo que necesitas recordar: PIN, letras A1–A8, respuestas, explicación directa al lado, canciones, cupones y códigos secretos.</p>
+
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Filtrar por acertijo, respuesta, canción, cupón o código…">
+    </div>
+
+    <div id="content">Cargando <code>./data/plano.json</code>…</div>
+
+    <section class="card" id="fallback-box" hidden>
+      <h3>Respaldo manual (si el fetch falla)</h3>
+      <p style="color:var(--muted)">Pega aquí el contenido de <code>data/plano.json</code> y pulsa <strong>Renderizar JSON</strong> para ver todas las soluciones al instante.</p>
+      <textarea id="json-input" placeholder='{"config":{...},"acertijos":[...]}'></textarea>
+      <div style="margin-top:10px">
+        <button class="btn" id="btn-parse" type="button">Renderizar JSON</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const RUTAS_JSON = [
+      './data/plano.json',
+      '../data/plano.json',
+      './para-mi-pareja/data/plano.json'
+    ];
+
+    const EXPLICACIONES_ACERTIJOS = {
+      a1: 'Es la víspera del 24/25 de diciembre, base del plano. Escribe 24 o veinticuatro.',
+      a2: 'Busca el roedor gigante del río en la lámina/lupa. Vale chigüiro, chiguiro o capibara.',
+      a3: 'Referencia directa a Ranma ½. Escribe 1/2 o medio.',
+      a4: 'La gatita de Sailor Moon se llama luna.',
+      a5: 'Animal que flota tomado de la mano para no separarse: nutria.',
+      a6: 'Cifrado César -1 (cada letra retrocede 1 en el abecedario): H→G, F→E, S→R, N→M, B→A, O→N = german.',
+      a7: 'Número capicúa/palíndromo de la ficha 5: 505.',
+      a8: 'No es un enigma nuevo: junta las letras ganadas de A1 a A7 (M-I-C-I-E-L-O) y escribe micielo o mi cielo.'
+    };
+
+    const EXPLICACIONES_ROCKOLA = {
+      1: 'Cuenta las palabras del título: son 5.',
+      2: 'La forma curva del saxofón remite a la letra S.',
+      3: 'Arcos ojivales y vitrales = estilo gótico.',
+      4: 'Respuesta conceptual: la pregunta diaria de cómo quererla más.',
+      5: 'Palíndromo: se lee igual al derecho y al revés (505).',
+      6: '5 letras, empieza por D: dormir.',
+      7: 'Cuenta los caracteres de "Perdóname": 9 letras.',
+      8: 'Toma las iniciales de "I Love You So" → ILYS.'
+    };
+
+    let DATA = null;
+
+    document.getElementById('btn-volver').href = new URL('./index.html', window.location.href).href;
+
+    function pintar(filtro = '') {
+      if (!DATA) return;
+      const f = filtro.trim().toLowerCase();
+      const cfg = DATA.config || {};
+      const acertijos = (DATA.acertijos || []).filter(a => !f || JSON.stringify(a).toLowerCase().includes(f));
+      const canciones = (DATA.canciones || []).filter(c => !f || JSON.stringify(c).toLowerCase().includes(f));
+      const cupones = (DATA.cupones || []).filter(c => !f || JSON.stringify(c).toLowerCase().includes(f));
+      const codigos = (DATA.codigosSecretos || []).filter(c => !f || JSON.stringify(c).toLowerCase().includes(f));
+      const letras = (DATA.acertijos || []).map(a => a.letra).filter(Boolean).join(' ');
+
+      let html = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>Acceso y claves</h3>
+            <p>PIN taller: <code>${esc(cfg.pinTaller || '—')}</code></p>
+            <p>Letras A1–A8: <code>${esc(letras || '—')}</code></p>
+            <p>Medianoche: <code>${esc(cfg.medianocheNavidad || '—')}</code></p>
+          </div>
+          <div class="card">
+            <h3>Conteo rápido</h3>
+            <p>Acertijos: <strong>${(DATA.acertijos || []).length}</strong> · Canciones: <strong>${(DATA.canciones || []).length}</strong></p>
+            <p>Cupones: <strong>${(DATA.cupones || []).length}</strong> · Códigos: <strong>${(DATA.codigosSecretos || []).length}</strong></p>
+          </div>
+        </div>
+        <h2>Acertijos (${acertijos.length})</h2>
+      `;
+
+      html += acertijos.map(a => {
+        const id = (a.id || '').toLowerCase();
+        const exp = EXPLICACIONES_ACERTIJOS[id] || 'Revisa las respuestas aceptadas y la letra asignada.';
+        return `
+          <article class="card">
+            <h3>${esc(id.toUpperCase())} · ${esc(a.titulo || '')}</h3>
+            <div class="split">
+              <div>
+                <p>${esc(a.enunciado || '')}</p>
+                <div style="margin:8px 0">
+                  <span class="tag">Letra: ${esc(a.letra || '—')}</span>
+                  <span class="tag">Cupón: ${esc(a.recompensa || '—')}</span>
+                </div>
+                <p><strong>Respuestas:</strong> ${(a.respuestas || []).map(r => `<code>${esc(r)}</code>`).join(' ') || '—'}</p>
+                ${(a.pistas && a.pistas.length) ? `<ul>${a.pistas.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+              </div>
+              <aside class="explain-box">
+                <strong>Explicación directa</strong>
+                <div>${esc(exp)}</div>
+              </aside>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      html += `<h2>Rockola (${canciones.length})</h2>` + canciones.map(c => {
+        const exp = EXPLICACIONES_ROCKOLA[c.numero] || 'Consulta la solución registrada en el plano.';
+        return `
+          <article class="card">
+            <h3>#${esc(c.numero)} · ${esc(c.titulo || '')}</h3>
+            <div class="split">
+              <div>
+                <p><strong>Acertijo:</strong> ${esc(c.acertijo || '—')}</p>
+                <p><strong>Solución:</strong> ${esc(c.solucion || '—')}</p>
+              </div>
+              <aside class="explain-box">
+                <strong>Explicación directa</strong>
+                <div>${esc(exp)}</div>
+              </aside>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      html += `<h2>Cupones (${cupones.length})</h2><div class="grid-2">` + cupones.map(c => `
+        <article class="card">
+          <h3><code>${esc(c.codigo || '')}</code> · ${esc(c.titulo || '')}</h3>
+          <p style="color:var(--muted)">${esc(c.texto || '')}</p>
+        </article>
+      `).join('') + `</div>`;
+
+      html += `<h2>Códigos secretos (${codigos.length})</h2><div class="grid-2">` + codigos.map(c => `
+        <article class="card">
+          <h3><code>${esc(c.codigo || '')}</code></h3>
+          <p>${esc(c.mensaje || '')}</p>
+        </article>
+      `).join('') + `</div>`;
+
+      document.getElementById('content').innerHTML = html;
+      document.getElementById('fallback-box').hidden = true;
+    }
+
+    async function cargarJSON() {
+      let ultimoError = 'No encontrado';
+      for (const ruta of RUTAS_JSON) {
+        try {
+          const url = new URL(ruta, window.location.href).href;
+          const r = await fetch(url, { cache: 'no-store' });
+          if (r.ok) {
+            DATA = await r.json();
+            pintar(document.getElementById('q').value);
+            return;
+          }
+          ultimoError = 'HTTP ' + r.status + ' en ' + ruta;
+        } catch (e) {
+          ultimoError = e.message + ' en ' + ruta;
+        }
+      }
+      document.getElementById('content').innerHTML = `
+        <div class="card err">
+          <h3>No se pudo leer plano.json</h3>
+          <p>Detalle: <code>${esc(ultimoError)}</code>. Usa el respaldo manual de abajo o revisa la carpeta raíz de Live Server.</p>
+        </div>`;
+      document.getElementById('fallback-box').hidden = false;
+    }
+
+    document.getElementById('btn-reload').addEventListener('click', cargarJSON);
+    document.getElementById('q').addEventListener('input', e => pintar(e.target.value));
+    document.getElementById('btn-parse').addEventListener('click', () => {
+      try {
+        DATA = JSON.parse(document.getElementById('json-input').value);
+        pintar(document.getElementById('q').value);
+      } catch (e) {
+        alert('JSON inválido: ' + e.message);
+      }
+    });
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      if (!DATA) return;
+      const lines = [
+        'PIN: ' + (DATA.config?.pinTaller || ''),
+        ...(DATA.acertijos || []).map(a => `${(a.id || '').toUpperCase()}: ${(a.respuestas || []).join(' / ')} [letra ${a.letra || '-'}]`),
+        'CODIGOS: ' + (DATA.codigosSecretos || []).map(c => c.codigo).join(', ')
+      ];
+      await navigator.clipboard.writeText(lines.join('\n'));
+      alert('Chuleta copiada.');
+    });
+
+    cargarJSON();
+  </script>
+</body>
+</html>

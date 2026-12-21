@@ -1,0 +1,14 @@
+assets/imagenes/  ·  fondos, planos, ilustraciones y fotos
+===========================================================
+YA INCLUIDAS (generadas por código, no las borres):
+  plano-fachada.svg · plano-planta.svg · elevacion-luna.svg
+
+PON AQUÍ TUS ARCHIVOS (los nombres que espera data/plano.json):
+  foto01.jpg, foto02.jpg, foto03.jpg      → Bóveda › Imágenes  (PON TU IMAGEN AQUÍ)
+  portada-track01.jpg … portada-track08.jpg → portada de cada canción (opcional,
+                                             si falta se dibuja un vinilo)
+  poster-clip01.jpg … poster-clip03.jpg   → póster de cada clip (opcional)
+
+Tips: JPG ~1200 px de ancho, calidad 75-80. Fotos dark/arquitectura:
+https://www.pexels.com/  ·  https://unsplash.com/
+¿Más fotos? Agrega más objetos en "boveda" → "imagenes" dentro de data/plano.json.

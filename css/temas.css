@@ -1,0 +1,82 @@
+/* =====================================================================
+   temas.css · Noche (por defecto), Amanecer y Galaxia (secreto 🤫)
+   ===================================================================== */
+
+/* 🌙 NOCHE: vino profundo, rosa y dorado navideño */
+:root,
+[data-tema="noche"] {
+  --fondo: #1a0f1f;
+  --fondo-2: #2a1630;
+  --fondo-degradado:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 111, 145, .18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(246, 211, 139, .12), transparent 60%),
+    linear-gradient(180deg, #1a0f1f 0%, #241327 50%, #1a0f1f 100%);
+  --superficie: rgba(255, 255, 255, .06);
+  --superficie-2: rgba(255, 255, 255, .10);
+  --borde: rgba(255, 255, 255, .12);
+  --texto: #fbeef2;
+  --texto-suave: #d9bfcb;
+  --acento: #ff6f91;
+  --acento-2: #ffc2a1;
+  --acento-suave: rgba(255, 111, 145, .45);
+  --oro: #f6d38b;
+  --brillo: rgba(255, 111, 145, .55);
+  --polaroid: #fffaf3;
+  --tinta: #3b2430;
+  --exito: #7be0b0;
+  --cabecera: rgba(26, 15, 31, .72);
+  --particula: rgba(255, 255, 255, .85);
+}
+
+/* 🌅 AMANECER: crema, durazno y rosa */
+[data-tema="amanecer"] {
+  --fondo: #fff4ef;
+  --fondo-2: #ffe3e0;
+  --fondo-degradado:
+    radial-gradient(1000px 520px at 0% -10%, rgba(255, 179, 199, .55), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 214, 165, .55), transparent 60%),
+    linear-gradient(180deg, #fff4ef 0%, #ffeae6 100%);
+  --superficie: rgba(255, 255, 255, .7);
+  --superficie-2: rgba(230, 79, 117, .08);
+  --borde: rgba(67, 38, 52, .12);
+  --texto: #432634;
+  --texto-suave: #7a5363;
+  --acento: #e64f75;
+  --acento-2: #f39a6b;
+  --acento-suave: rgba(230, 79, 117, .35);
+  --oro: #c9922e;
+  --brillo: rgba(230, 79, 117, .25);
+  --polaroid: #ffffff;
+  --tinta: #432634;
+  --exito: #2f9e6b;
+  --cabecera: rgba(255, 244, 239, .8);
+  --particula: rgba(230, 79, 117, .55);
+  --sombra: 0 10px 30px rgba(120, 60, 80, .15);
+  --sombra-suave: 0 4px 14px rgba(120, 60, 80, .12);
+}
+
+/* 🌌 GALAXIA: se desbloquea con la palabra secreta o coleccionando logros */
+[data-tema="galaxia"] {
+  --fondo: #0b0b2b;
+  --fondo-2: #16164a;
+  --fondo-degradado:
+    radial-gradient(800px 500px at 20% 10%, rgba(157, 140, 255, .28), transparent 60%),
+    radial-gradient(700px 500px at 90% 30%, rgba(126, 240, 255, .18), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(255, 111, 200, .22), transparent 60%),
+    linear-gradient(180deg, #0b0b2b 0%, #120f3a 100%);
+  --superficie: rgba(255, 255, 255, .06);
+  --superficie-2: rgba(157, 140, 255, .14);
+  --borde: rgba(157, 140, 255, .25);
+  --texto: #eef0ff;
+  --texto-suave: #b9bde8;
+  --acento: #b49cff;
+  --acento-2: #7ef0ff;
+  --acento-suave: rgba(180, 156, 255, .45);
+  --oro: #7ef0ff;
+  --brillo: rgba(180, 156, 255, .6);
+  --polaroid: #f6f4ff;
+  --tinta: #22204a;
+  --exito: #7ef0c8;
+  --cabecera: rgba(11, 11, 43, .72);
+  --particula: rgba(200, 220, 255, .95);
+}

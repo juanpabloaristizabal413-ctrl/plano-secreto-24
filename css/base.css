@@ -1,0 +1,127 @@
+/* =====================================================================
+   base.css · variables, reset, tipografía y utilidades
+   ===================================================================== */
+:root {
+  --fuente-titulo: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --fuente-mano: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radio: 20px;
+  --radio-chico: 12px;
+  --sombra: 0 10px 30px rgba(0, 0, 0, .25);
+  --sombra-suave: 0 4px 14px rgba(0, 0, 0, .18);
+  --transicion: 220ms cubic-bezier(.2, .8, .2, 1);
+  --ancho-max: 1040px;
+  --alto-cabecera: 64px;
+  --alto-nav-inferior: 0px;
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+  --seguro-arriba: env(safe-area-inset-top, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--fondo);
+  background-image: var(--fondo-degradado);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+body.cargando main { opacity: 0; }
+main { transition: opacity 500ms ease; }
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.2;
+  margin: 0 0 .5em;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
+h3 { font-size: clamp(1.15rem, 3vw, 1.4rem); }
+p { margin: 0 0 1em; }
+
+a { color: var(--acento); }
+img { max-width: 100%; display: block; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: var(--superficie-2);
+  padding: .1em .4em;
+  border-radius: 6px;
+  font-size: .9em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--acento); color: #fff; }
+
+[hidden] { display: none !important; }
+
+/* Mostrar / ocultar según conexión (lo controla red.js con la clase del body) */
+body.modo-online [data-solo="offline"] { display: none !important; }
+body.modo-offline [data-solo="online"] { display: none !important; }
+
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px; top: -60px;
+  z-index: 1000;
+  background: var(--acento);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top var(--transicion);
+}
+.saltar:focus { top: 12px; }
+
+main {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 18px calc(40px + var(--alto-nav-inferior) + var(--seguro-abajo));
+  position: relative;
+  z-index: 2;
+}
+main:focus { outline: none; }
+
+.resaltado {
+  color: var(--acento);
+  text-shadow: 0 0 24px var(--brillo);
+}
+
+/* Barras de desplazamiento suaves */
+* { scrollbar-width: thin; scrollbar-color: var(--acento-suave) transparent; }
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--acento-suave); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }

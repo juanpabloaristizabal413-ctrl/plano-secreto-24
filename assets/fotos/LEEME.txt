@@ -1,0 +1,17 @@
+[PON TUS FOTOS AQUÍ: para-mi-pareja/assets/fotos/]
+
+Nombres que la app ya espera (puedes cambiarlos en data/recuerdos.json):
+
+  portada.jpg                          → portada (Polaroid grande del inicio)
+  capitulo01.jpg … capitulo08.jpg      → línea de tiempo (un capítulo cada una)
+  foto01.jpg … foto24.jpg              → galería Polaroid
+
+¿Más de 24? Agrega foto25.jpg, foto26.jpg… y una línea por foto en
+data/recuerdos.json → "fotos". Funciona con 100 o 200 fotos: la galería
+las carga de a 24 con el botón "Ver más recuerdos".
+
+¿Una foto aún no está? No pasa nada: aparece una tarjeta bonita de
+marcador con la ruta exacta, y el modo sin internet sigue funcionando.
+
+Recomendado: JPG de ~1200 px de ancho y calidad 80 (cada una < 300 KB).
+También sirven .png y .webp si cambias la extensión en recuerdos.json.

@@ -1,0 +1,7 @@
+Fuentes incluidas para que la tipografía funcione sin internet.
+Todas bajo SIL Open Font License 1.1 (https://openfontlicense.org):
+  cinzel.woff2             Cinzel — Natanael Gama
+  cormorant*.woff2         Cormorant Garamond — Christian Thalmann
+  plexmono.woff2           IBM Plex Mono — IBM Corp.
+  unifraktur.woff2         UnifrakturMaguntia — j. 'mach' wust
+Obtenidas de Google Fonts (subconjunto latino).

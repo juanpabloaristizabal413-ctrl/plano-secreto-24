@@ -1,0 +1,66 @@
+/* =====================================================================
+   responsive.css · ajustes para tablet y celular
+   ===================================================================== */
+
+@media (max-width: 900px) {
+  .nav-principal { display: none; }
+  .nav-inferior { display: flex; }
+  :root { --alto-nav-inferior: 64px; }
+  .antojos { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  :root { --alto-cabecera: 58px; }
+  .cabecera { padding-left: 12px; padding-right: 12px; }
+  .logo__texto { font-size: 1rem; }
+  .boton-icono { width: 36px; height: 36px; font-size: .95rem; }
+
+  .contador__grilla { grid-template-columns: repeat(3, 1fr); }
+  .regresivas { grid-template-columns: 1fr; gap: 0; }
+
+  /* Línea de tiempo en una sola columna */
+  .linea-tiempo::before { left: 22px; }
+  .capitulo { grid-template-columns: 44px 1fr; gap: 0 12px; align-items: start; }
+  .capitulo__punto { grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; font-size: 1.1rem; }
+  .capitulo__texto,
+  .capitulo:nth-child(even) .capitulo__texto { grid-column: 2; grid-row: 1; text-align: left; padding: 0; }
+  .capitulo__foto,
+  .capitulo:nth-child(even) .capitulo__foto { grid-column: 2; grid-row: 2; padding: 14px 0 0; justify-self: start; }
+
+  .galeria { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+  .polaroid { padding: 8px 8px 0; }
+  .polaroid__pie { font-size: .88rem; min-height: 44px; padding: 8px 4px 10px; }
+
+  .sobres { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cupones { grid-template-columns: 1fr; }
+  .carta { padding: 34px 20px 24px; }
+  .carta p { text-align: left; font-size: 1rem; }
+
+  .lightbox__flecha { width: 40px; height: 40px; font-size: 1.6rem; top: auto; bottom: 70px; transform: none; }
+  .tarjeta { padding: 18px 16px; }
+  .seccion { padding-top: 40px; }
+  .visor-pendientes ul { columns: 1; }
+}
+
+@media (max-width: 380px) {
+  .logo__texto { display: none; }
+  .antojos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .antojo { padding: 14px 8px; }
+  .corazones { gap: 5px; }
+}
+
+@media (min-width: 1200px) {
+  .galeria { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Instalada como app: un poquito más de aire arriba */
+@media (display-mode: standalone) {
+  #btn-instalar, #btn-abrir-instalar { display: none; }
+}
+
+/* Impresión (por si quiere imprimir la carta) */
+@media print {
+  .cabecera, .nav-inferior, .pie, .fondo-particulas, .capa-efectos, .banner-offline { display: none !important; }
+  body { background: #fff; color: #000; }
+}

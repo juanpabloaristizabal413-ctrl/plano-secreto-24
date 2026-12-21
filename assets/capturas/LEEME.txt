@@ -1,0 +1,11 @@
+assets/capturas/  ·  capturas, chats y pistas visuales
+======================================================
+PON AQUÍ (PON TU CAPTURA AQUÍ):
+  captura01.jpg  → "El primer chat"   (se compara con captura02 en el comparador)
+  captura02.jpg  → "El chat de hoy"
+  pista01.jpg    → OPCIONAL. Si la pones, reemplaza la lámina generada del
+                   acertijo 2. OJO: entonces cambia "respuestas" de ese acertijo
+                   en data/plano.json por la palabra que escondas en tu captura.
+
+REGLA: nada de peleas, reclamos, mensajes borrados ni nombres de terceros.
+Solo momentos bonitos. Recorta o tapa lo que no quieras mostrar.

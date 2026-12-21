@@ -1,0 +1,844 @@
+{
+  "_LEEME": "[EDITA AQUÍ] Todo el contenido del Plano Secreto del 24 vive en este archivo. Reglas JSON: comillas dobles, sin coma después del último elemento de cada lista. Las rutas son relativas (assets/...). Si un archivo no existe todavía, la app dibuja un respaldo generado por código y muestra el marcador: nada se rompe.",
+  "config": {
+    "_LEEME": "fechaInicio = día en que empezaron (AAAA-MM-DD). diaRegalo = fecha y hora en que se abre el sello del 24. medianocheNavidad = cuando se abren los regalos del cuarto de Navidad.",
+    "nombreElla": "mi cielo",
+    "firma": "Tu programador profesional (y papasote de planta)",
+    "fechaInicio": "2023-01-24",
+    "diaRegalo": "2026-12-24T00:00:00",
+    "medianocheNavidad": "2026-12-25T00:00:00",
+    "pinTaller": "43905976",
+    "apodos": [
+      "amor",
+      "mi cielo",
+      "mi vida",
+      "mi corazón",
+      "arquitecta de mi vida"
+    ]
+  },
+  "entrada": {
+    "titulo": "El Plano Secreto del 24",
+    "subtitulo": "Lámina única · Escala 1:24 · Dibujado a mano por tu programador profesional",
+    "intro": "Amor, esto no es una página: es un plano. Lo dibujé con calma, línea por línea, como algún día vas a dibujar tú los edificios más bonitos de la ciudad. Tiene cuartos, pasillos, puertas con candado y un par de escondites que solo se abren si buscas bien. No hay prisa, no hay examen, no hay que responder nada ya. Recórrelo a tu ritmo, con música, con sueño, con el maquillaje puesto aunque no vayas a salir. Todo aquí es tuyo.",
+    "botonAbrir": "Levantar el telón"
+  },
+  "carta": {
+    "titulo": "Memoria descriptiva del proyecto",
+    "subtitulo": "Carta principal · se lee despacio",
+    "parrafos": [
+      "Mi cielo: los arquitectos dicen que antes de levantar cualquier cosa hay que entender el terreno. Yo llevo un buen tiempo estudiando el mío, que eres tú, y te juro que todavía me sigue sorprendiendo. Te conozco la risa cuando un video de Germán te agarra desprevenida, la voz bajita con la que cantas cuando crees que nadie te escucha, la cara de felicidad absoluta que pones cuando por fin puedes dormir sin alarma. Y aun así cada semana descubro un rincón nuevo, una ventana que no había visto, una escalera que lleva a otra parte de ti. Por eso este regalo tiene forma de plano: porque tú eres lo más bonito que he intentado entender en mi vida, y nunca me canso de dibujarte.",
+      "Quiero que sepas algo antes de que empieces a recorrer los cuartos: aquí no hay nada que tengas que contestar rápido. Si lo abres de madrugada y te da sueño, duérmete, que el plano no se mueve. Si lo abres sin señal, mejor, porque hay un cuarto que solo aparece cuando el internet se va. Si te provoca responderme algo, hay unas cajitas chiquitas para eso, de una sola línea, y un botón para copiar todo cuando vuelva la conexión. Pero lo único que de verdad quiero es que sonrías un poquito más de lo normal mientras lo recorres.",
+      "Me gusta imaginarte en unos años, con tus planos enrollados bajo el brazo, discutiendo con un ingeniero porque esa columna no va ahí, y luego llegando a la casa a quitarte los zapatos, ponerte música y cantar a todo pulmón como si el apartamento fuera un estadio. Me gusta imaginarme ahí, haciéndote la cena mal pero con amor, siendo tu programador profesional de cabecera, arreglándote el computador cuando el programa de render se cuelgue y diciéndote que esa fachada te quedó preciosa, porque te va a quedar preciosa.",
+      "Ya sé que vamos a pelear eternamente por quién ama más, y ya sé que tú vas a decir que tú, y yo voy a decir que yo, y vamos a terminar en un empate técnico que en realidad gano yo pero te lo dejo pasar porque soy un caballero. Esa es nuestra única discusión oficial y es la más bonita del mundo. Así que en este plano dejé un botón para que sigamos peleando eso por siempre.",
+      "Gracias por existir así, tan tú: con tus chigüiros y tus nutrias, con tus partidas de cartas donde haces trampa con cara de inocente, con tus ratos con Alison, con tus maratones de Sailor Moon y Ranma ½, con tu manera de maquillarte solo porque te gusta verte bonita para ti. Todo eso es arquitectura pura, mi vida: estructura, luz y detalle. Feliz 24. Te amo más de lo que cabe en cualquier escala."
+    ],
+    "despedida": "Con todo mi amor, en tinta indeleble,",
+    "firma": "tu programador profesional"
+  },
+  "salas": [
+    {
+      "id": "carta",
+      "nombre": "Vestíbulo",
+      "detalle": "La carta principal",
+      "icono": "carta"
+    },
+    {
+      "id": "rockola",
+      "nombre": "Rockola",
+      "detalle": "8 canciones, 8 fichas",
+      "icono": "nota"
+    },
+    {
+      "id": "acertijos",
+      "nombre": "Sala de Acertijos",
+      "detalle": "El motor del regalo",
+      "icono": "llave"
+    },
+    {
+      "id": "boveda",
+      "nombre": "Bóveda",
+      "detalle": "Imágenes, capturas y clips",
+      "icono": "boveda"
+    },
+    {
+      "id": "juegos",
+      "nombre": "Taller de Juegos",
+      "detalle": "Planos, sellos y trivia",
+      "icono": "dado"
+    },
+    {
+      "id": "sobres",
+      "nombre": "Archivo de Sobres",
+      "detalle": "Cupones y Ábreme cuando…",
+      "icono": "sobre"
+    },
+    {
+      "id": "navidad",
+      "nombre": "Cuarto de Navidad",
+      "detalle": "Tu Navidad soñada",
+      "icono": "estrella"
+    },
+    {
+      "id": "estudio",
+      "nombre": "Estudio",
+      "detalle": "Respuestas de un clic",
+      "icono": "pluma"
+    },
+    {
+      "id": "german",
+      "nombre": "Archivo de Risas",
+      "detalle": "Rincón secreto de Germán",
+      "icono": "risa",
+      "oculto": true
+    },
+    {
+      "id": "camara",
+      "nombre": "Cámara Oscura",
+      "detalle": "Solo se revela sin señal",
+      "icono": "luna",
+      "soloOffline": true
+    },
+    {
+      "id": "bitacora",
+      "nombre": "Bitácora del Arquitecto",
+      "detalle": "Soluciones y cómo resolver cada cosa",
+      "icono": "llave",
+      "oculto": true
+    }
+  ],
+  "canciones": [
+    {
+      "id": "t01",
+      "numero": 1,
+      "titulo": "I Still in Love with You",
+      "artista": "",
+      "archivo": "assets/musica/track01.mp4",
+      "portada": "assets/imagenes/portada-track01.jpg",
+      "animo": "Nostalgia tibia",
+      "momento": "Una noche de lluvia, con cobija y luces apagadas",
+      "dedicatoria": "Esta va primera porque es la verdad más simple de todo el plano: sigo enamorado de ti. No como al principio, sino más, con más detalle, con más planos y cortes de ti guardados en la cabeza. Cada día que pasa es una capa más de tinta sobre el mismo dibujo, y el dibujo cada vez se ve más bonito.",
+      "frase": "Si el tiempo fuera un plano, tú serías la línea que nunca borro.",
+      "acertijo": "¿Cuántas palabras tiene el título? Ese es el número de minutos que tardo en extrañarte después de despedirnos.",
+      "solucion": "Cinco… y siendo honesto, a veces menos.",
+      "color": "#7a1e2c"
+    },
+    {
+      "id": "t02",
+      "numero": 2,
+      "titulo": "Careless Whispers",
+      "artista": "",
+      "archivo": "assets/musica/track02.mp4",
+      "portada": "assets/imagenes/portada-track02.jpg",
+      "animo": "Saxofón y picardía",
+      "momento": "Cuando quieras bailar lento en medio de la sala, sin razón",
+      "dedicatoria": "Esta es para bailarla mal, abrazados, en medio de la sala, mientras yo pongo cara de galán de los ochenta y tú te ríes de mí. Aquí no hay susurros descuidados: todo lo que te digo lo digo con cuidado, con intención y con una sonrisa de papasote que no me quita nadie.",
+      "frase": "Te susurro con cuidado: eres mi canción favorita.",
+      "acertijo": "El instrumento que abre esta canción tiene forma de letra. ¿Cuál?",
+      "solucion": "Una S dorada: el saxofón. S de 'Sí, te amo'.",
+      "color": "#5b1220"
+    },
+    {
+      "id": "t03",
+      "numero": 3,
+      "titulo": "Mujer amante",
+      "artista": "Rata Blanca",
+      "archivo": "assets/musica/track03.mp4",
+      "portada": "assets/imagenes/portada-track03.jpg",
+      "animo": "Épica gótica",
+      "momento": "Para cantarla a todo pulmón cuando estés sola en la casa",
+      "dedicatoria": "Esta tiene alma de catedral: guitarras como arcos ojivales y una voz que llega hasta el techo. Te la dejo para esos momentos en que estás sola y cantas a todo pulmón (sí, sé que lo haces, y me encanta). Si algún día te escucho cantándola, prometo hacer el coro aunque desafine.",
+      "frase": "Eres mi catedral: alta, oscura, elegante y llena de luz por dentro.",
+      "acertijo": "Esta canción tiene arcos de catedral. ¿Qué estilo arquitectónico usa arcos ojivales, rosetones y vitrales?",
+      "solucion": "El gótico. Como tú: elegante y oscura por fuera, llena de luz por dentro.",
+      "color": "#3d0d16"
+    },
+    {
+      "id": "t04",
+      "numero": 4,
+      "titulo": "La pregunta",
+      "artista": "G. Álvarez",
+      "archivo": "assets/musica/track04.mp4",
+      "portada": "assets/imagenes/portada-track04.jpg",
+      "animo": "Mariposas y duda bonita",
+      "momento": "Antes de dormir, cuando te quedas pensando en nosotros",
+      "dedicatoria": "Toda buena historia empieza con una pregunta. La mía, cada día, es la misma: ¿cómo hago para quererte todavía más mañana? Y cada día encuentro una respuesta distinta. Esta canción es para esos pensamientos de antes de dormir, cuando una sola pregunta te da vueltas y sonríes sola.",
+      "frase": "La respuesta siempre fuiste tú, aunque cambie la pregunta.",
+      "acertijo": "Toda pregunta en español abre con un signo al revés. ¿Cuál es la pregunta que me hago todos los días?",
+      "solucion": "¿Cómo hago para quererte todavía más mañana?",
+      "color": "#6a1a2a"
+    },
+    {
+      "id": "t05",
+      "numero": 5,
+      "titulo": "505",
+      "artista": "Arctic Monkeys",
+      "archivo": "assets/musica/track05.mp4",
+      "portada": "assets/imagenes/portada-track05.jpg",
+      "animo": "Intensidad nocturna",
+      "momento": "Manejando de noche imaginaria, con la ventana abajo",
+      "dedicatoria": "Un número de habitación, un viaje y unas ganas enormes de llegar donde está la otra persona. Así me siento cada vez que voy a verte: como si todo el camino fuera un pasillo largo que termina en tu puerta. Si alguna vez dibujas un hotel, ponle una habitación 505 y guárdala para nosotros.",
+      "frase": "Todos mis caminos terminan en la puerta donde estás tú.",
+      "acertijo": "Este número se lee igual al derecho y al revés. ¿Cómo se llama eso?",
+      "solucion": "Palíndromo. Y ojo: también es la respuesta del acertijo 7 de la Sala.",
+      "color": "#2a0a12"
+    },
+    {
+      "id": "t06",
+      "numero": 6,
+      "titulo": "Cafuné",
+      "artista": "",
+      "archivo": "assets/musica/track06.mp4",
+      "portada": "assets/imagenes/portada-track06.jpg",
+      "animo": "Ternura pura",
+      "momento": "Para quedarte dormida con la cabeza en mi pecho",
+      "dedicatoria": "Cafuné es una palabra que casi no se puede traducir: es pasar los dedos por el pelo de la persona que amas, despacito, hasta que se queda dormida. Y tú, que eres campeona mundial de dormir, te mereces un cafuné infinito. Este es un cafuné en forma de canción.",
+      "frase": "Duerme tranquila, mi vida: yo cuido el plano mientras sueñas.",
+      "acertijo": "Un cafuné siempre termina en tu actividad favorita. Cinco letras, empieza por D.",
+      "solucion": "Dormir. Campeona mundial invicta.",
+      "color": "#4a1020"
+    },
+    {
+      "id": "t07",
+      "numero": 7,
+      "titulo": "Perdóname",
+      "artista": "La Factoría",
+      "archivo": "assets/musica/track07.mp4",
+      "portada": "assets/imagenes/portada-track07.jpg",
+      "animo": "Dulce y bailable",
+      "momento": "Cantándola juntos en un carro, desafinando a propósito",
+      "dedicatoria": "Esta no está aquí por ningún drama: está porque es de esas canciones que uno canta con el corazón en la mano y la voz rota a propósito, haciendo teatro. Te pido perdón, eso sí, por todas las veces que voy a cantártela mal, por cada nota que voy a destrozar con amor y por insistir en que yo ganaría un concurso de karaoke.",
+      "frase": "Perdóname por quererte tanto que ya no me cabe en el pecho.",
+      "acertijo": "Cuenta las letras de 'Perdóname'. ¿Cuántas son?",
+      "solucion": "Nueve: una más que las 8 canciones, porque contigo siempre cabe una más.",
+      "color": "#5e1424"
+    },
+    {
+      "id": "t08",
+      "numero": 8,
+      "titulo": "I Love You So",
+      "artista": "",
+      "archivo": "assets/musica/track08.mp4",
+      "portada": "assets/imagenes/portada-track08.jpg",
+      "animo": "Cierre de película",
+      "momento": "La última canción de la noche, antes de apagar todo",
+      "dedicatoria": "La dejé de última porque es el cierre perfecto: sencilla, directa, sin vueltas. Te amo así, tanto, sin necesidad de adornarlo. Cuando suene, imagínate que estoy al lado tuyo, abrazándote fuerte, diciéndotelo bajito una y otra vez hasta que te aburras (spoiler: no te vas a aburrir).",
+      "frase": "Te amo así, tanto, y en todas las escalas posibles.",
+      "acertijo": "Las iniciales de 'I Love You So' forman una sigla. ¿Cuál es?",
+      "solucion": "ILYS. Así firmo, en secreto, todas mis notas para ti.",
+      "color": "#7a1e2c"
+    }
+  ],
+  "acertijos": [
+    {
+      "id": "a1",
+      "titulo": "Cimientos",
+      "tipo": "texto",
+      "enunciado": "No soy fecha de cumpleaños ni número de la suerte. Soy la noche antes de la Navidad y el día que se repite en nuestro calendario. Toda la obra está construida sobre mí. ¿Qué número soy?",
+      "pistas": [
+        "Mira el sello rojo de la entrada.",
+        "Diciembre lo celebra con natilla y buñuelos… la víspera."
+      ],
+      "respuestas": [
+        "24",
+        "veinticuatro"
+      ],
+      "letra": "M",
+      "recompensa": "c1"
+    },
+    {
+      "id": "a2",
+      "titulo": "Lámina con roedor",
+      "tipo": "captura",
+      "enunciado": "En esta lámina CAD alguien escondió, en letras diminutas, el nombre del roedor más grande del mundo, ese que tanto te gusta y que se baña tranquilo en el río. Pasa la lupa por el plano y escribe lo que encuentres.",
+      "imagen": "assets/capturas/pista01.jpg",
+      "imagenGenerada": "lamina-chiguiro",
+      "pistas": [
+        "Revisa las cotas pequeñas del cuarto de abajo a la derecha.",
+        "Es capibara en otros países."
+      ],
+      "respuestas": [
+        "chiguiro",
+        "chigüiro",
+        "chiguiros",
+        "capibara"
+      ],
+      "letra": "I",
+      "recompensa": "c2"
+    },
+    {
+      "id": "a3",
+      "titulo": "Agua fría, agua caliente",
+      "tipo": "anime",
+      "anime": "ranma",
+      "enunciado": "Con agua fría cambio de forma, con agua caliente vuelvo a ser quien soy. Mi papá se vuelve panda y yo vivo metido en problemas en el dojo. Mi nombre lleva una fracción. ¿Qué fracción completa 'Ranma …'?",
+      "pistas": [
+        "Es la mitad de algo.",
+        "Puedes escribirla como 1/2 o como 'medio'."
+      ],
+      "respuestas": [
+        "1/2",
+        "½",
+        "medio",
+        "un medio",
+        "media",
+        "mitad"
+      ],
+      "letra": "C",
+      "recompensa": "c3"
+    },
+    {
+      "id": "a4",
+      "titulo": "En el nombre de la luna",
+      "tipo": "anime",
+      "anime": "sailor",
+      "enunciado": "Es una gatita negra, habla, tiene una media luna dorada en la frente y es la que despierta a la guerrera dormilona (te suena familiar lo de dormilona, ¿cierto?). ¿Cómo se llama?",
+      "pistas": [
+        "Se llama igual que el astro que protege a Serena.",
+        "Cuatro letras. Brilla de noche."
+      ],
+      "respuestas": [
+        "luna"
+      ],
+      "letra": "I",
+      "recompensa": "c4"
+    },
+    {
+      "id": "a5",
+      "titulo": "Corriente tranquila",
+      "tipo": "texto",
+      "enunciado": "Duermen flotando boca arriba y se toman de la mano para que la corriente no las separe. Son el animal oficial de las parejas que no se sueltan. ¿Qué animal es?",
+      "pistas": [
+        "Viven en ríos y en el mar.",
+        "Empieza por N y tiene seis letras."
+      ],
+      "respuestas": [
+        "nutria",
+        "nutrias"
+      ],
+      "letra": "E",
+      "recompensa": "c5"
+    },
+    {
+      "id": "a6",
+      "titulo": "Cifra del arquitecto",
+      "tipo": "cifra",
+      "enunciado": "Esta palabra está cifrada: cada letra corrió un puesto hacia adelante en el abecedario (la A se volvió B, la B se volvió C…). Descífrala y encontrarás al creador de videos que más te hace reír:  H F S N B O",
+      "pistas": [
+        "Corre cada letra un puesto hacia atrás: H→G.",
+        "Tiene un archivo de risas escondido en este plano."
+      ],
+      "respuestas": [
+        "german",
+        "germán"
+      ],
+      "letra": "L",
+      "recompensa": "c6"
+    },
+    {
+      "id": "a7",
+      "titulo": "Habitación de la rockola",
+      "tipo": "texto",
+      "enunciado": "En la Rockola hay una canción que es un número de habitación de hotel y se lee igual al derecho y al revés. Escribe ese número.",
+      "pistas": [
+        "Es la ficha número 5.",
+        "Arctic Monkeys."
+      ],
+      "respuestas": [
+        "505"
+      ],
+      "letra": "O",
+      "recompensa": "c7"
+    },
+    {
+      "id": "a8",
+      "titulo": "Cerradura maestra",
+      "tipo": "final",
+      "enunciado": "Cada acertijo resuelto te regaló una letra del plano. Júntalas en orden y escribe lo que dicen: es como te llamo cuando te miro y se me olvida todo lo demás.",
+      "pistas": [
+        "Son dos palabras pegadas.",
+        "Mira la barra de letras arriba de la sala."
+      ],
+      "respuestas": [
+        "micielo",
+        "mi cielo"
+      ],
+      "letra": "♥",
+      "recompensa": "c8"
+    }
+  ],
+  "cupones": [
+    {
+      "id": "c1",
+      "codigo": "CIMIENTO24",
+      "titulo": "Vale por una maratón de Sailor Moon",
+      "texto": "Con cobija, luces apagadas y yo haciendo las poses de transformación cuando me lo pidas. Sin quejarme. Bueno, quejándome un poquito para que te rías.",
+      "sello": "luna"
+    },
+    {
+      "id": "c2",
+      "codigo": "CHIGUIRO",
+      "titulo": "Vale por un día de chigüiro",
+      "texto": "Un día entero en modo chigüiro: tranquilos, sin afán, sin estrés, dejando que todo fluya como el río. Tú decides si incluye siesta (spoiler: incluye siesta).",
+      "sello": "chiguiro"
+    },
+    {
+      "id": "c3",
+      "codigo": "AGUAFRIA",
+      "titulo": "Vale por una partida de cartas épica",
+      "texto": "Yo reparto, tú haces trampa con tu cara de inocente y yo finjo que no me doy cuenta. Si pierdo, te canto la canción que elijas de la Rockola.",
+      "sello": "cartas"
+    },
+    {
+      "id": "c4",
+      "codigo": "LUNA",
+      "titulo": "Vale por una siesta sin alarmas",
+      "texto": "Una siesta larguísima, sin alarmas, sin mensajes, sin pendientes. Yo me encargo de que nadie te despierte. Duerme, mi vida, que te lo mereces.",
+      "sello": "luna"
+    },
+    {
+      "id": "c5",
+      "codigo": "NUTRIA",
+      "titulo": "Vale por tomarnos de la mano todo un día",
+      "texto": "Como las nutrias: no te suelto en todo el día, ni en la calle, ni en la cama, ni viendo TikToks. Prohibido soltarse.",
+      "sello": "nutria"
+    },
+    {
+      "id": "c6",
+      "codigo": "JAJAJA",
+      "titulo": "Vale por una tarde de risas",
+      "texto": "Tarde completa de videos de Germán y TikToks, tú me los muestras todos y yo me río de verdad, incluso de los que ya vimos tres veces.",
+      "sello": "risa"
+    },
+    {
+      "id": "c7",
+      "codigo": "HAB505",
+      "titulo": "Vale por cantarte en vivo",
+      "texto": "Concierto privado: yo canto (mal), tú eliges el repertorio de la Rockola, y al final aplaudes aunque no lo merezca. Incluye antojo sorpresa en el intermedio.",
+      "sello": "nota"
+    },
+    {
+      "id": "c8",
+      "codigo": "MICIELO",
+      "titulo": "Vale por un plano juntos",
+      "texto": "Un día para dibujar el plano de nuestra casa del futuro: tú la diseñas, yo opino solo donde me dejes y pongo el cuarto de los videojuegos al lado del tuyo de maquillaje. Firmado en tinta.",
+      "sello": "compas"
+    }
+  ],
+  "codigosSecretos": [
+    {
+      "codigo": "PAPASOTE",
+      "mensaje": "Código de autoridad máxima aceptado. El papasote de la casa te manda un beso con sombrero y bastón. 🎩"
+    },
+    {
+      "codigo": "TEAMO",
+      "mensaje": "Sistema de seguridad desactivado: no hay alarma que resista un te amo tuyo."
+    },
+    {
+      "codigo": "ALISON",
+      "mensaje": "Código de juego activado: hoy toca rato con Alison, y yo me apunto a lo que jueguen."
+    },
+    {
+      "codigo": "MAQUILLAJE",
+      "mensaje": "Confirmado: te maquillas para ti, y eso es lo más bonito del mundo. Estás preciosa, salgas o no salgas."
+    }
+  ],
+  "sobres": [
+    {
+      "id": "s1",
+      "cuando": "Ábreme cuando… extrañes mi voz",
+      "texto": "Cierra los ojos un segundo. Imagínate que te estoy diciendo 'hola, mi cielo' con esa voz medio dormida que tengo en las mañanas. Ya está, ya me escuchaste. Ahora ve a la Rockola, pon la que más te guste y haz de cuenta que la estoy cantando yo, mal, pero con todo el amor. No tienes que escribirme ya: cuando vuelva la señal, aquí voy a estar, igualito, queriéndote igual o más."
+    },
+    {
+      "id": "s2",
+      "cuando": "Ábreme cuando… no puedas dormir",
+      "texto": "Esto es raro, porque tú eres la campeona mundial de dormir, así que si estás leyendo esto algo pasó. Respira despacio: cuatro segundos adentro, cuatro aguantas, cuatro afuera. Piensa en una nutria flotando boca arriba en un río tranquilo, tomada de la mano de otra nutria (esa otra soy yo). Ahora cuenta chigüiros saltando una cerca muy bajita. Uno, dos, tres… duerme, mi vida. Yo cuido el plano."
+    },
+    {
+      "id": "s3",
+      "cuando": "Ábreme cuando… tengas un día pesado de estudio",
+      "texto": "Arquitecta: los mejores edificios del mundo tuvieron días de maqueta rota, plano mal impreso y profesor exigente. Y aun así se levantaron. Tú también. Tómate un descanso de verdad, ponte música, maquíllate si te provoca, mira un video de Germán. Mañana el plano va a estar ahí y tú vas a tener la cabeza más fresca. Estoy demasiado orgulloso de ti, aunque no te lo diga todos los días."
+    },
+    {
+      "id": "s4",
+      "cuando": "Ábreme cuando… quieras reírte",
+      "texto": "Datos curiosos confirmados por tu programador profesional: 1) Un chigüiro puede aguantar cinco minutos debajo del agua, que es exactamente lo que yo aguanto sin pensar en ti. 2) Si Ranma se cae en agua fría frente a mí, igual te escojo a ti. 3) He practicado la pose de Sailor Moon frente al espejo. No te voy a decir cuántas veces. 4) En el ranking de quién ama más, voy ganando por un punto. Siempre por un punto."
+    },
+    {
+      "id": "s5",
+      "cuando": "Ábreme cuando… te sientas bonita (o no)",
+      "texto": "Si te sientes bonita: tienes toda la razón, sigue así, ponte ese labial y tómate mil fotos. Si no te sientes bonita: tienes toda la razón… de que hoy estás cansada, nada más. Porque bonita eres siempre: despeinada, en pijama, recién levantada, con el maquillaje perfecto o sin nada. Yo te he visto en todas las versiones y en todas me enamoras igual."
+    },
+    {
+      "id": "s6",
+      "cuando": "Ábreme cuando… sea casi medianoche del 24",
+      "texto": "Ya casi son las doce, mi cielo. Seguro estás con tu familia, entre risas, cartas o una película, esperando para abrir los regalos. Quiero que sepas que este plano es mi regalo para todos los 24 que vienen: los que vamos a pasar juntos, los que vamos a planear, los que vas a diseñar tú con tus propias manos. Feliz Navidad, amor. Feliz 24. Feliz nosotros."
+    }
+  ],
+  "cartaOffline": {
+    "titulo": "Carta revelada en la cámara oscura",
+    "parrafos": [
+      "Si estás leyendo esto, se fue la señal. Perfecto. En fotografía antigua, la cámara oscura es un cuarto sin luz donde, por un agujerito diminuto, entra la imagen del mundo de afuera y se dibuja sola en la pared. Así me siento cuando no tenemos conexión: como si el mundo se apagara un ratico y solo quedara la imagen tuya, proyectada en todas las paredes de mi cabeza.",
+      "Aquí no hay mensajes en visto, no hay notificaciones, no hay obligación de responder nada. Hay silencio, y en el silencio caben las cosas más bonitas. Así que tómate tu tiempo: lee despacio, pon una canción de las que ya están guardadas, abre un sobre, juega un acertijo, escribe algo en la cápsula del tiempo para la versión de nosotros de dentro de un año.",
+      "Quiero decirte algo que a veces no digo por estar haciéndome el chistoso: me haces muy feliz. De esa felicidad tranquila que no hace ruido, la que se siente como llegar a casa después de un día largo. Me gusta cómo eres con tu familia, cómo te ríes con Alison, cómo cantas cuando crees que estás sola, cómo te emocionas con tus animes de siempre. Me gusta tu futuro, el que vas a construir con tus manos, y me gusta muchísimo la idea de estar en él.",
+      "Cuando vuelva la señal, no tienes que contarme nada si no quieres. Solo quería que este cuarto existiera, escondido, para que supieras que incluso sin internet, sin batería casi, sin nada, hay alguien que te está queriendo con todas sus fuerzas. Ese alguien soy yo, tu papi, tu papasote, tu programador profesional. Y te amo. Más que tú a mí, obvio."
+    ]
+  },
+  "navidad": {
+    "titulo": "Cuarto de Navidad",
+    "subtitulo": "Elevación de tu Navidad soñada",
+    "escenas": [
+      {
+        "id": "familia",
+        "titulo": "La familia reunida",
+        "texto": "Toda la casa llena, las luces prendidas, risas desde la cocina y alguien contando la misma historia de todos los años. Ese ruido bonito es la mejor decoración que existe."
+      },
+      {
+        "id": "cartas",
+        "titulo": "Cartas sobre la mesa",
+        "texto": "Una partida que se pone seria, tu hermana haciéndose la que no ve, y tú ganando con cara de que no sabes jugar. Clásico. Te admiro y amo ."
+      },
+      {
+        "id": "pelicula",
+        "titulo": "Película de diciembre",
+        "texto": "Cobija, una película  que ya todos se saben, y tú quedándote dormida a la mitad aunque juraste que esta vez sí la terminabas."
+      },
+      {
+        "id": "doce",
+        "titulo": "Esperar las doce",
+        "texto": "El reloj avanzando despacito, todos mirando la hora, y a las doce en punto: abrazos , regalos . Este cuarto también se abre a las doce."
+      }
+    ],
+    "regaloMedianoche": "Son las doce, mi cielo. Feliz Navidad. Mientras abres los regalos de debajo del árbol, quiero que sepas que el mejor regalo que yo he recibido en la vida no venía envuelto: llegó un 24 y se llama como tú. Gracias por dejarme estar en tu Navidad, aunque sea en forma de plano en tu celular. El próximo año prometo estar también en la foto junto ala familia (si me dejan). Te amo."
+  },
+  "trivia": [
+    {
+      "pregunta": "¿Cuál es el deporte olímpico favorito de mi cielo?",
+      "opciones": [
+        "Correr maratones",
+        "Dormir sin alarma",
+        "Levantar pesas",
+        "Natación a las 5 am"
+      ],
+      "correcta": 1,
+      "comentario": "Medalla de oro en dormir, cuatro años seguidos."
+    },
+    {
+      "pregunta": "¿Qué animal flota tomado de la mano para no separarse?",
+      "opciones": [
+        "Chigüiro",
+        "Nutria",
+        "Panda",
+        "Gato"
+      ],
+      "correcta": 1,
+      "comentario": "Las nutrias. Como nosotros, pero con más pelo."
+    },
+    {
+      "pregunta": "¿Qué pasa cuando Ranma cae en agua fría?",
+      "opciones": [
+        "Se vuelve panda",
+        "Se vuelve chica",
+        "Se duerme",
+        "Canta"
+      ],
+      "correcta": 1,
+      "comentario": "Y el panda es su papá. Ese anime es un caos y lo amamos."
+    },
+    {
+      "pregunta": "¿Por qué te maquillas aunque no vayas a salir?",
+      "opciones": [
+        "Porque sí, para mí",
+        "Por obligación",
+        "Para una foto de pasaporte",
+        "No lo hago"
+      ],
+      "correcta": 0,
+      "comentario": "Porque sí. Y es la razón más válida del mundo."
+    },
+    {
+      "pregunta": "¿Quién ama más?",
+      "opciones": [
+        "Tú",
+        "Yo (tu programador)",
+        "Empate técnico",
+        "Las tres anteriores"
+      ],
+      "correcta": 3,
+      "comentario": "Pregunta trampa, todas cuentan. Pero yo voy ganando por un punto."
+    },
+    {
+      "pregunta": "¿Qué hace mi cielo cuando cree que está sola en la casa?",
+      "opciones": [
+        "Estudia en silencio",
+        "Canta a todo pulmón",
+        "Limpia",
+        "Medita"
+      ],
+      "correcta": 1,
+      "comentario": "Concierto privado. Yo quiero boleta."
+    },
+    {
+      "pregunta": "¿Cómo se llama la gatita que acompaña a Sailor Moon?",
+      "opciones": [
+        "Artemis",
+        "Luna",
+        "Diana",
+        "Estrella"
+      ],
+      "correcta": 1,
+      "comentario": "Luna, la gatita sabia que regaña a la dormilona."
+    },
+    {
+      "pregunta": "¿Qué roedor gigante es un ícono de la tranquilidad absoluta?",
+      "opciones": [
+        "Hámster",
+        "Chigüiro",
+        "Ardilla",
+        "Conejo"
+      ],
+      "correcta": 1,
+      "comentario": "El chigüiro: zen, sociable y amigo de todos. Muy tú."
+    }
+  ],
+  "boveda": {
+    "_LEEME": "Cada elemento apunta a un archivo local. Si no existe, aparece el marcador 'PON TU IMAGEN AQUÍ' / 'PON TU CAPTURA AQUÍ' / 'PON TU CLIP AQUÍ' con un respaldo dibujado. 'generada' indica qué dibujo usar como respaldo. Puedes agregar todos los que quieras.",
+    "imagenes": [
+      {
+        "id": "i01",
+        "archivo": "assets/imagenes/plano-fachada.svg",
+        "titulo": "Fachada gótica · Lámina A-01",
+        "pie": "La primera lámina del proyecto. Generada por código, ya viene incluida.",
+        "generada": "fachada"
+      },
+      {
+        "id": "i02",
+        "archivo": "assets/imagenes/plano-planta.svg",
+        "titulo": "Planta del 24 · Lámina A-02",
+        "pie": "La planta de nuestra casa imaginaria. Ya viene incluida.",
+        "generada": "planta"
+      },
+      {
+        "id": "i03",
+        "archivo": "assets/imagenes/elevacion-luna.svg",
+        "titulo": "Elevación lunar · Lámina A-03",
+        "pie": "Una torre con media luna, en honor a cierta guerrera.",
+        "generada": "luna"
+      },
+      {
+        "id": "i04",
+        "archivo": "assets/imagenes/foto01.jpg",
+        "titulo": "Nosotros · PON TU IMAGEN AQUÍ",
+        "pie": "Coloca aquí tu foto favorita juntos (assets/imagenes/foto01.jpg).",
+        "generada": "marco"
+      },
+      {
+        "id": "i05",
+        "archivo": "assets/imagenes/foto02.jpg",
+        "titulo": "Ella en su mundo · PON TU IMAGEN AQUÍ",
+        "pie": "assets/imagenes/foto02.jpg",
+        "generada": "marco"
+      },
+      {
+        "id": "i06",
+        "archivo": "assets/imagenes/foto03.jpg",
+        "titulo": "Un día cualquiera · PON TU IMAGEN AQUÍ",
+        "pie": "assets/imagenes/foto03.jpg",
+        "generada": "marco"
+      },
+      {
+        "id": "k03",
+        "archivo": "assets/capturas/pista01.jpg",
+        "titulo": "Lámina con roedor (pista)",
+        "pie": "La captura del acertijo 2. Usa la lupa.",
+        "generada": "lamina-chiguiro"
+      }
+    ],
+    "clips": [
+      {
+        "id": "v01",
+        "archivo": "assets/clips/clip01.mp4",
+        "poster": "assets/imagenes/poster-clip01.jpg",
+        "titulo": "Clip corto · PON TU CLIP AQUÍ",
+        "pie": "Un clip ligero (menos de 8 MB, idealmente). Se guarda sin internet solo si hay espacio.",
+        "generada": "clip"
+      },
+      {
+        "id": "v02",
+        "archivo": "assets/clips/clip02.mp4",
+        "poster": "assets/imagenes/poster-clip02.jpg",
+        "titulo": "Escena de anime · PON TU CLIP AQUÍ",
+        "pie": "Un fragmento corto de Ranma ½ o Sailor Moon que te recuerde a ella.",
+        "generada": "clip"
+      },
+      {
+        "id": "v03",
+        "archivo": "assets/clips/clip03.mp4",
+        "poster": "assets/imagenes/poster-clip03.jpg",
+        "titulo": "Archivo de risas · PON TU CLIP AQUÍ",
+        "pie": "Un clip corto que los haga reír.",
+        "generada": "clip"
+      },
+      {
+        "id": "v04",
+        "archivo": "assets/clips/german01.mp4",
+        "poster": "assets/imagenes/poster-clip01.jpg",
+        "titulo": "Germán · Archivo de risas",
+        "pie": "Pon aquí tu clip de Germán (assets/clips/german01.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v05",
+        "archivo": "assets/clips/sailor01.mp4",
+        "poster": "assets/imagenes/poster-clip02.jpg",
+        "titulo": "Sailor Moon · Escena de anime",
+        "pie": "Pon aquí tu clip de Sailor Moon (assets/clips/sailor01.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v06",
+        "archivo": "assets/clips/ranma01.mp4",
+        "poster": "assets/imagenes/poster-clip03.jpg",
+        "titulo": "Ranma ½ · Escena de anime",
+        "pie": "Pon aquí tu clip de Ranma ½ (assets/clips/ranma01.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v08",
+        "archivo": "assets/clips/clip05.mp4",
+        "poster": "assets/imagenes/poster-clip02.jpg",
+        "titulo": "Clip extra 05 · PON TU CLIP AQUÍ",
+        "pie": "Pon aquí tu quinto clip corto (assets/clips/clip05.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v09",
+        "archivo": "assets/clips/german02.mp4",
+        "poster": "assets/imagenes/poster-clip03.jpg",
+        "titulo": "Germán · Clip extra",
+        "pie": "Pon aquí otro clip de Germán (assets/clips/german02.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v10",
+        "archivo": "assets/clips/clipsss.mp4",
+        "poster": "assets/imagenes/poster-clip01.jpg",
+        "titulo": "Anime · Clip extra",
+        "pie": "Pon aquí otro clip de Sailor Moon o Ranma ½ (assets/clips/anime02.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v11",
+        "archivo": "assets/clips/clipss.mp4",
+        "poster": "assets/imagenes/poster-clip03.jpg",
+        "titulo": "Germán · Clip extra",
+        "pie": "Pon aquí otro clip de Germán (assets/clips/german02.mp4).",
+        "generada": "clip"
+      },
+      {
+        "id": "v12",
+        "archivo": "assets/clips/clips.mp4",
+        "poster": "assets/imagenes/poster-clip03.jpg",
+        "titulo": "Germán · Clip extra",
+        "pie": "Pon aquí otro clip de Germán (assets/clips/german02.mp4).",
+        "generada": "clip"
+      }
+    ]
+  },
+  "german": {
+    "titulo": "Archivo de Risas · Expediente G",
+    "intro": "Encontraste el rincón secreto. Aquí se archivan, con rigor científico, las risas que te han sacado los videos de Germán. Cada ficha está clasificada por nivel de carcajada.",
+    "fichas": [
+      {
+        "nivel": "Risa nivel 1",
+        "texto": "La sonrisa disimulada: cuando estás en un lugar serio y te acuerdas de un video. Nadie entiende nada. Tú sí."
+      },
+      {
+        "nivel": "Risa nivel 2",
+        "texto": "La risa con la mano en la boca: el video te agarró desprevenida y tienes que pausarlo para respirar."
+      },
+      {
+        "nivel": "Risa nivel 3",
+        "texto": "La carcajada que despierta a la casa: cuando me mandas el video a mí y yo ya sé que voy a escuchar el audio de tu risa antes que el del video."
+      },
+      {
+        "nivel": "Risa nivel 24",
+        "texto": "La risa legendaria: tú, Alison, un video de Germán y una partida de cartas al mismo tiempo. Patrimonio de la humanidad."
+      }
+    ],
+    "nota": "Pon aquí capturas o clips de tus videos favoritos (assets/capturas/ o assets/clips/) si quieres ampliar el archivo."
+  },
+  "respuestas": {
+    "moods": [
+      "Con sueño 😴",
+      "Enamorada 🥰",
+      "Cantando 🎶",
+      "Riéndome 😂",
+      "Maquillada para mí 💄",
+      "Modo chigüiro 🦫"
+    ],
+    "primero": [
+      "La Rockola",
+      "Los acertijos",
+      "Los sobres",
+      "La Navidad",
+      "Los juegos",
+      "La bóveda"
+    ],
+    "cajitas": [
+      "La canción que más me gustó del plano es…",
+      "Lo que quiero hacer contigo en 2027…",
+      "Lo que más te amo hoy es…"
+    ],
+    "sello": "Escribe una frase corta para el sello del 24 (la que quieras que quede grabada)"
+  },
+  "recursos": [
+    {
+      "grupo": "Fotos dark / arquitectura",
+      "enlaces": [
+        {
+          "nombre": "Pexels",
+          "url": "https://www.pexels.com/"
+        },
+        {
+          "nombre": "Unsplash",
+          "url": "https://unsplash.com/"
+        }
+      ]
+    },
+    {
+      "grupo": "Clips cortos y ligeros (opcionales)",
+      "enlaces": [
+        {
+          "nombre": "Pexels Videos",
+          "url": "https://www.pexels.com/videos/"
+        },
+        {
+          "nombre": "Mixkit",
+          "url": "https://mixkit.co/"
+        }
+      ]
+    },
+    {
+      "grupo": "Música ambiental / efectos",
+      "enlaces": [
+        {
+          "nombre": "Mixkit Free Stock Music",
+          "url": "https://mixkit.co/free-stock-music/"
+        },
+        {
+          "nombre": "Freesound",
+          "url": "https://freesound.org/"
+        }
+      ]
+    },
+    {
+      "grupo": "Íconos y sellos SVG",
+      "enlaces": [
+        {
+          "nombre": "SVG Repo",
+          "url": "https://svgrepo.com/"
+        }
+      ]
+    }
+  ]
+}

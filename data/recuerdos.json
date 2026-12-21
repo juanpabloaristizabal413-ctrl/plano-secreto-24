@@ -1,0 +1,309 @@
+{
+  "_LEEME": "==== [EDITA AQUÍ] Este archivo guarda TODO el contenido de la app. Puedes cambiar textos, fechas y fotos. Reglas JSON: usa comillas dobles, no dejes coma después del último elemento de una lista. Cada \"imagen\" apunta a assets/fotos/. Si la foto aún no existe, la app muestra una tarjeta bonita de marcador y NO se rompe. Puedes agregar 100+ fotos en la lista \"fotos\" sin problema. ====",
+
+  "config": {
+    "_LEEME": "[EDITA AQUÍ] fechaInicio = el día que empezaron (formato AAAA-MM-DD). Con 2023-01-24, el 24 de diciembre de 2026 se cumplen 47 meses: casi 4 años.",
+    "nombreElla": "mi amor",
+    "firma": "Tu programador profesional (y papasote oficial)",
+    "fechaInicio": "2023-01-24",
+    "diaAniversario": 24,
+    "portada": "assets/fotos/portada.jpg",
+    "musica": "assets/musica.mp3",
+    "palabraSecreta": "maracuya",
+    "apodos": ["amor", "mi cielo", "mi vida", "mi corazón", "mi niña bonita"]
+  },
+
+  "categorias": [
+    { "id": "todas", "nombre": "Todas", "emoji": "💗" },
+    { "id": "nosotros", "nombre": "Nosotros", "emoji": "🫶" },
+    { "id": "parque", "nombre": "Parque Norte", "emoji": "🎡" },
+    { "id": "paseos", "nombre": "Santo Domingo y paseos", "emoji": "🚡" },
+    { "id": "piscina", "nombre": "Piscina", "emoji": "🏊" },
+    { "id": "comidas", "nombre": "Antojos", "emoji": "🍟" },
+    { "id": "familia", "nombre": "Con la familia", "emoji": "🏡" },
+    { "id": "navidad", "nombre": "Diciembre", "emoji": "🎄" }
+  ],
+
+  "capitulos": [
+    {
+      "id": "cap1",
+      "numero": 1,
+      "fecha": "Enero 2023",
+      "titulo": "El día que todo empezó",
+      "emoji": "🌱",
+      "imagen": "assets/fotos/capitulo01.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo01.jpg]",
+      "texto": "Todavía me acuerdo de los nervios, amor. Yo intentando hacerme el tranquilo y por dentro con el corazón como si estuviera jugando la parte más difícil de un videojuego sin guardar partida. Ese 24 no sabía que estaba empezando la historia más bonita de mi vida, pero algo en mí ya lo sentía: que contigo todo iba a ser más suave, más alegre, más mío. Desde ese día el 24 dejó de ser un número cualquiera del calendario y se volvió nuestro."
+    },
+    {
+      "id": "cap2",
+      "numero": 2,
+      "fecha": "2023",
+      "titulo": "Aprendiendo a querernos bonito",
+      "emoji": "🌷",
+      "imagen": "assets/fotos/capitulo02.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo02.jpg]",
+      "texto": "Los primeros meses fueron puro descubrir: tus risas, tus caras cuando algo te da pena, la forma en que te emocionas con una serie coreana como si los personajes fueran amigos tuyos de toda la vida. Fui aprendiendo que verte en persona me recarga la semana entera y que no hay mejor plan que estar contigo, así sea sentados sin hacer nada, hablando bobadas hasta que se nos olvida la hora."
+    },
+    {
+      "id": "cap3",
+      "numero": 3,
+      "fecha": "2023 – 2024",
+      "titulo": "Parque Norte, gritos y risas",
+      "emoji": "🎡",
+      "imagen": "assets/fotos/capitulo03.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo03.jpg]",
+      "texto": "Parque Norte nos regaló de esos días que uno guarda en el pecho: la fila eterna que contigo se pasaba volando, los gritos en las atracciones, la risa nerviosa antes de subir y esa sensación de ser niños otra vez pero de la mano. Si me preguntan por un día feliz, de una pienso en uno así: tú, yo, el sol de Medellín y cero afán."
+    },
+    {
+      "id": "cap4",
+      "numero": 4,
+      "fecha": "2024",
+      "titulo": "Subiendo a Santo Domingo",
+      "emoji": "🚡",
+      "imagen": "assets/fotos/capitulo04.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo04.jpg]",
+      "texto": "Ver la ciudad desde arriba contigo es otra cosa, mi cielo. En el metrocable todo se veía chiquito y yo pensaba que lo único gigante ahí era lo que siento por ti. Ese tipo de paseos sencillos, con un antojo en la mano y tú contándome cosas, son exactamente la vida que quiero: tranquila, bonita y contigo al lado."
+    },
+    {
+      "id": "cap5",
+      "numero": 5,
+      "fecha": "2024 – 2025",
+      "titulo": "Piscina, cartas y familia",
+      "emoji": "🃏",
+      "imagen": "assets/fotos/capitulo05.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo05.jpg]",
+      "texto": "Los días de piscina, las partidas de cartas con tu hermana y Bryan (donde todos sabemos quién hace trampa y nadie dice nada), compartir con tu mamá y tu papá, ayudarte a cuidar a Ali… Todo eso me hizo sentir parte de tu mundo. Gracias por abrirme la puerta de tu casa y de tu corazón; no sabes lo mucho que valoro sentirme en familia contigo."
+    },
+    {
+      "id": "cap6",
+      "numero": 6,
+      "fecha": "2025",
+      "titulo": "Maratones de series y antojos",
+      "emoji": "🍟",
+      "imagen": "assets/fotos/capitulo06.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo06.jpg]",
+      "texto": "Salchipapa, hamburguesa, sudado de pollo y jugo de maracuyá: el menú oficial de nuestra relación. No sé qué es mejor, si la comida o verte comer feliz mientras decimos 'un capítulo más' por quinta vez. Entre series coreanas, videos que nos hacen llorar de la risa y mis intentos de enseñarte que God of War II es arte, construimos un montón de tardes perfectas."
+    },
+    {
+      "id": "cap7",
+      "numero": 7,
+      "fecha": "2026",
+      "titulo": "Tu programador profesional",
+      "emoji": "💻",
+      "imagen": "assets/fotos/capitulo07.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo07.jpg]",
+      "texto": "Este año me la pasé programando detallitos para que los probáramos juntos, y tú siempre con paciencia, probando cada botón y riéndote cuando algo no funcionaba a la primera. Ese apoyo tuyo, ese 'qué lindo, amor' aunque fuera una pantalla con tres botones, me dio ganas de seguir aprendiendo. Esta app es la versión más grande de todo eso: hecha línea por línea pensando en ti."
+    },
+    {
+      "id": "cap8",
+      "numero": 8,
+      "fecha": "24 de diciembre de 2026",
+      "titulo": "Casi 4 años, y apenas vamos empezando",
+      "emoji": "🎄",
+      "imagen": "assets/fotos/capitulo08.jpg",
+      "_marcador": "[PON TU IMAGEN AQUÍ: para-mi-pareja/assets/fotos/capitulo08.jpg]",
+      "texto": "Hoy cumplimos un mes más, amor, y lo celebro en plena Nochebuena, que ya de por sí es mágica. Casi cuatro años de crecer juntos, de aprender, de reírnos, de extrañarnos y de volvernos a ver con más ganas. Gracias por cada día. Lo que viene lo quiero vivir contigo: más paseos, más antojos, más 24 y muchos, muchos 31 a tu lado."
+    }
+  ],
+
+  "fotos": [
+    { "id": "foto01", "imagen": "assets/fotos/foto01.jpg", "categoria": "nosotros", "pie": "Nuestra primera foto juntos 💗", "fecha": "2023" },
+    { "id": "foto02", "imagen": "assets/fotos/foto02.jpg", "categoria": "nosotros", "pie": "Esa sonrisa que me desarma", "fecha": "2023" },
+    { "id": "foto03", "imagen": "assets/fotos/foto03.jpg", "categoria": "parque", "pie": "Parque Norte, día de gritos y risas", "fecha": "2023" },
+    { "id": "foto04", "imagen": "assets/fotos/foto04.jpg", "categoria": "parque", "pie": "Después de la atracción más loca", "fecha": "2023" },
+    { "id": "foto05", "imagen": "assets/fotos/foto05.jpg", "categoria": "paseos", "pie": "Medellín desde Santo Domingo", "fecha": "2024" },
+    { "id": "foto06", "imagen": "assets/fotos/foto06.jpg", "categoria": "paseos", "pie": "En el metrocable, tú y yo", "fecha": "2024" },
+    { "id": "foto07", "imagen": "assets/fotos/foto07.jpg", "categoria": "piscina", "pie": "Día de piscina 🏊", "fecha": "2024" },
+    { "id": "foto08", "imagen": "assets/fotos/foto08.jpg", "categoria": "piscina", "pie": "Arrugaditos de tanto nadar", "fecha": "2024" },
+    { "id": "foto09", "imagen": "assets/fotos/foto09.jpg", "categoria": "comidas", "pie": "La salchipapa oficial 🍟", "fecha": "2024" },
+    { "id": "foto10", "imagen": "assets/fotos/foto10.jpg", "categoria": "comidas", "pie": "Hamburguesa compartida (o casi)", "fecha": "2024" },
+    { "id": "foto11", "imagen": "assets/fotos/foto11.jpg", "categoria": "comidas", "pie": "Sudado de pollo y jugo de maracuyá", "fecha": "2025" },
+    { "id": "foto12", "imagen": "assets/fotos/foto12.jpg", "categoria": "familia", "pie": "Noche de cartas 🃏", "fecha": "2025" },
+    { "id": "foto13", "imagen": "assets/fotos/foto13.jpg", "categoria": "familia", "pie": "Con Ali 🐾", "fecha": "2025" },
+    { "id": "foto14", "imagen": "assets/fotos/foto14.jpg", "categoria": "familia", "pie": "En familia, como en casa", "fecha": "2025" },
+    { "id": "foto15", "imagen": "assets/fotos/foto15.jpg", "categoria": "nosotros", "pie": "Maratón de series coreanas", "fecha": "2025" },
+    { "id": "foto16", "imagen": "assets/fotos/foto16.jpg", "categoria": "nosotros", "pie": "Mi lugar favorito: a tu lado", "fecha": "2025" },
+    { "id": "foto17", "imagen": "assets/fotos/foto17.jpg", "categoria": "nosotros", "pie": "Jugando juntos 🎮", "fecha": "2026" },
+    { "id": "foto18", "imagen": "assets/fotos/foto18.jpg", "categoria": "nosotros", "pie": "Probando la app del programador", "fecha": "2026" },
+    { "id": "foto19", "imagen": "assets/fotos/foto19.jpg", "categoria": "paseos", "pie": "Caminata sin rumbo, la mejor", "fecha": "2026" },
+    { "id": "foto20", "imagen": "assets/fotos/foto20.jpg", "categoria": "parque", "pie": "Otra vez Parque Norte (siempre)", "fecha": "2026" },
+    { "id": "foto21", "imagen": "assets/fotos/foto21.jpg", "categoria": "navidad", "pie": "Diciembre contigo ✨", "fecha": "2025" },
+    { "id": "foto22", "imagen": "assets/fotos/foto22.jpg", "categoria": "navidad", "pie": "Luces navideñas y tu sonrisa", "fecha": "2025" },
+    { "id": "foto23", "imagen": "assets/fotos/foto23.jpg", "categoria": "navidad", "pie": "Nuestro 24 de diciembre", "fecha": "2026" },
+    { "id": "foto24", "imagen": "assets/fotos/foto24.jpg", "categoria": "nosotros", "pie": "Casi 4 años y contando 💗", "fecha": "2026" }
+  ],
+
+  "antojos": [
+    {
+      "id": "salchipapa",
+      "emoji": "🍟",
+      "nombre": "Salchipapa",
+      "texto": "La reina indiscutible. Con todas las salsas, para compartir (aunque tú siempre te comes las mejores papitas y yo hago como que no me doy cuenta)."
+    },
+    {
+      "id": "hamburguesa",
+      "emoji": "🍔",
+      "nombre": "Hamburguesa",
+      "texto": "De esas grandotas que hay que apretar con las dos manos. Plan perfecto para después de caminar toda la tarde contigo."
+    },
+    {
+      "id": "sudado",
+      "emoji": "🍗",
+      "nombre": "Sudado de pollo",
+      "texto": "Comida de hogar, de domingo, de sentirse en casa. Ese plato sabe a familia y a tardes tranquilas a tu lado."
+    },
+    {
+      "id": "maracuya",
+      "emoji": "🥤",
+      "nombre": "Jugo de maracuyá",
+      "texto": "Bien frío, en vaso grande. El acompañante oficial de cualquier antojo y, ojo, también es una palabra mágica en esta app… 👀"
+    }
+  ],
+
+  "planes": [
+    { "id": "p1", "emoji": "🎡", "texto": "Volver a Parque Norte y subirnos a todo (aunque gritemos)" },
+    { "id": "p2", "emoji": "🚡", "texto": "Subir a Santo Domingo en metrocable al atardecer" },
+    { "id": "p3", "emoji": "🏊", "texto": "Día completo de piscina con bloqueador y antojos" },
+    { "id": "p4", "emoji": "🃏", "texto": "Noche de cartas con tu hermana y Bryan (y yo gano, ya verás)" },
+    { "id": "p5", "emoji": "📺", "texto": "Maratón de serie coreana con cobija y salchipapa" },
+    { "id": "p6", "emoji": "🍗", "texto": "Almorzar sudado de pollo con tu mamá y tu papá" },
+    { "id": "p7", "emoji": "🐾", "texto": "Una tarde entera consintiendo y cuidando a Ali" },
+    { "id": "p8", "emoji": "🎮", "texto": "Partida de Color Block (y algún día, God of War II juntos)" },
+    { "id": "p9", "emoji": "💻", "texto": "Probar juntos el próximo detalle que programe" },
+    { "id": "p10", "emoji": "🎆", "texto": "Recibir el 31 con un abrazo y un deseo compartido" }
+  ],
+
+  "ruleta": {
+    "planes": ["Parque Norte", "Santo Domingo", "Piscina", "Noche de cartas", "Serie coreana", "Tarde con Ali", "Videojuegos", "Caminata sin rumbo"],
+    "antojos": ["salchipapa 🍟", "hamburguesa 🍔", "sudado de pollo 🍗", "jugo de maracuyá 🥤", "salchipapa + maracuyá (combo supremo) 🍟🥤", "lo que tú quieras, mi reina 👑"]
+  },
+
+  "sobres": [
+    {
+      "id": "s1",
+      "cuando": "me extrañes",
+      "emoji": "🥺",
+      "titulo": "Para cuando me extrañes",
+      "texto": "Mi cielo, si estás leyendo esto es porque me extrañas, y te cuento un secreto: en este preciso momento seguro yo también te estoy extrañando, porque eso me pasa todo el tiempo. Cierra los ojos un segundo e imagina que te estoy abrazando fuerte, de esos abrazos largos donde se nos olvida el mundo. La distancia de unos días o unas horas no cambia nada de lo que siento; al contrario, me recuerda lo afortunado que soy de tener a alguien a quien extrañar así. Pronto nos vemos, pronto hay paseo, pronto hay antojo, y pronto te vuelvo a ver reír en persona, que es mi cosa favorita del universo."
+    },
+    {
+      "id": "s2",
+      "cuando": "no puedas dormir",
+      "emoji": "🌙",
+      "titulo": "Para cuando no puedas dormir",
+      "texto": "Amor, respira despacito conmigo: inhala contando hasta cuatro, suelta contando hasta seis. Otra vez. Ahora piensa en algo bonito: la piscina, el agua tibia, nosotros riéndonos de cualquier bobada; o el metrocable subiendo lento mientras la ciudad se enciende. Mañana no tienes que responderme apenas te despiertes ni tener todo resuelto; descansa sin culpa, que yo voy a estar aquí igualito. Te mando un beso en la frente y una cobija imaginaria bien calientita. Duerme bonito, mi vida. Sueña conmigo si quieres, que yo ya tengo reservado ese sueño contigo."
+    },
+    {
+      "id": "s3",
+      "cuando": "estés aburrida",
+      "emoji": "🎲",
+      "titulo": "Para cuando estés aburrida",
+      "texto": "¡Misión especial para mi niña aburrida! Opción A: ve a la sección de juegos y gánale a mi récord en el juego de memoria (spoiler: probablemente lo logres, siempre me ganas). Opción B: gira la ruleta y planea nuestro próximo antojo. Opción C: ponte una serie coreana y cuéntame después todo el chisme con detalles, porque me encanta escucharte emocionada. Opción D: busca los secretos escondidos de esta app; tu programador profesional dejó varios por ahí… y uno tiene que ver con cierta fruta amarilla muy rica. 🥤👀"
+    },
+    {
+      "id": "s4",
+      "cuando": "necesites ánimo",
+      "emoji": "💪",
+      "titulo": "Para cuando necesites ánimo",
+      "texto": "Mi corazón, hay días que se sienten largos y está bien; no tienes que poder con todo ni estar siempre sonriendo. Pero quiero que recuerdes esto: eres inteligente, valiente, dulce y mucho más fuerte de lo que crees. Te he visto superar cosas difíciles con una gracia que me deja admirado. Hoy date permiso de ir a tu ritmo, de comer algo rico (un jugo de maracuyá no le hace daño a nadie) y de descansar. Yo creo en ti con todo lo que soy, hoy y todos los días. Y si en algún momento quieres contarme, aquí estoy; y si no, también aquí estoy, sin presión."
+    },
+    {
+      "id": "s5",
+      "cuando": "quieras reírte",
+      "emoji": "😂",
+      "titulo": "Para cuando quieras reírte",
+      "texto": "Datos curiosos sobre tu novio: 1) Dice que es programador profesional, pero tuvo que revisar este código como veinte veces porque un botón no hacía nada. 2) Se cree un papasote y la verdad… bueno, tú sabrás, jaja. 3) Jura que va a ganar en cartas y lleva casi cuatro años intentándolo. 4) Le habla a los personajes de God of War II como si lo escucharan. 5) Sigue sosteniendo que él te ama más, y eso no se discute, está científicamente comprobado en la sección '¿Quién ama más?'. Si no te reíste, por lo menos sonreíste, ¿verdad? Misión cumplida."
+    },
+    {
+      "id": "s6",
+      "cuando": "sea 24 de cualquier mes",
+      "emoji": "📅",
+      "titulo": "Para cuando sea 24",
+      "texto": "¡Feliz mes, amor! Cada 24 es una excusa para recordarte que te elijo otra vez, con la misma emoción del primer día y con todo lo que hemos aprendido juntos desde entonces. Gracias por otro mes de risas, de paseos, de antojos, de series y de cariño. No importa si hoy nos vemos o no, si hablamos mucho o poquito: este día es nuestro y lo celebro contigo desde donde esté. Que vengan muchos 24 más, muchos diciembres, muchos planes cumplidos de la lista. Te amo más que ayer y menos que mañana (frase cliché, sí, pero es verdad)."
+    }
+  ],
+
+  "trivia": [
+    {
+      "pregunta": "¿Cuál es el antojo oficial de nuestras tardes juntos?",
+      "opciones": ["Sushi", "Salchipapa", "Ensalada", "Pizza de piña"],
+      "correcta": 1,
+      "explicacion": "¡Salchipapa, obvio! Y si viene con jugo de maracuyá, ya es un combo legendario. Cada vez que la compartimos siento que es un mini-aniversario."
+    },
+    {
+      "pregunta": "¿A qué lugar vamos cuando queremos gritar y reírnos como niños?",
+      "opciones": ["Parque Norte", "La biblioteca", "El banco", "Una reunión aburrida"],
+      "correcta": 0,
+      "explicacion": "Parque Norte, mi cielo. Ahí tengo guardadas algunas de tus mejores risas (y algunos de mis peores gritos, pero eso queda entre nosotros)."
+    },
+    {
+      "pregunta": "¿Con quién jugamos cartas en las noches más divertidas?",
+      "opciones": ["Con nadie, jugamos solos", "Con tu hermana y Bryan", "Con un robot", "Con los vecinos de la luna"],
+      "correcta": 1,
+      "explicacion": "Con tu hermana y Bryan. Esas noches de cartas son de mis favoritas: risas, trampas inocentes y la sensación de estar en familia."
+    },
+    {
+      "pregunta": "¿Qué jugo es el compañero perfecto de cualquier plan?",
+      "opciones": ["Jugo de maracuyá", "Jugo de brócoli", "Agua de panela fría", "Café sin azúcar"],
+      "correcta": 0,
+      "explicacion": "¡Maracuyá! Bien frío. Y te doy una pista: esa palabra abre algo secreto en esta app. 🥤✨"
+    },
+    {
+      "pregunta": "¿Qué juego defiende tu novio como si fuera una obra de arte?",
+      "opciones": ["Ajedrez de 1800", "God of War II", "Sudoku", "Tetris de calculadora"],
+      "correcta": 1,
+      "explicacion": "God of War II, por supuesto. Aunque en Color Block, seamos sinceros, la campeona eres tú."
+    },
+    {
+      "pregunta": "¿Quién ama más a quién?",
+      "opciones": ["Tú a mí", "Yo a ti", "Empate infinito", "Todas las anteriores"],
+      "correcta": 3,
+      "explicacion": "Todas las anteriores, porque esta discusión nunca la vamos a terminar y me encanta que sea así. (Pero en secreto… yo más. 🤭)"
+    }
+  ],
+
+  "triviaCierre": {
+    "titulo": "¡Terminaste la trivia, mi vida!",
+    "texto": "Sin importar cuántas acertaste, el premio ya es tuyo: un abrazo larguísimo la próxima vez que nos veamos, canjeable sin fecha de vencimiento. Gracias por jugar las cosas raras que te programo, por tener paciencia cuando algo falla y por emocionarte conmigo cuando sale bonito. Eres mi persona favorita para probarlo todo."
+  },
+
+  "cupones": [
+    { "id": "c1", "emoji": "🍟", "titulo": "Una salchipapa", "detalle": "Invito yo, con todas las salsas que quieras. Válido cualquier día." },
+    { "id": "c2", "emoji": "🍔", "titulo": "Una hamburguesa", "detalle": "Grandota, para después de un paseo. Tú eliges el lugar." },
+    { "id": "c3", "emoji": "🍗", "titulo": "Un sudado de pollo", "detalle": "Almuerzo de domingo en modo hogar, con todo el cariño." },
+    { "id": "c4", "emoji": "🥤", "titulo": "Jugo de maracuyá ilimitado", "detalle": "Bueno, ilimitado no, pero sí uno extra grande cuando quieras." },
+    { "id": "c5", "emoji": "🎡", "titulo": "Plan Parque Norte", "detalle": "Un día completo de atracciones, gritos y risas." },
+    { "id": "c6", "emoji": "🚡", "titulo": "Plan Santo Domingo", "detalle": "Metrocable al atardecer y antojo en la cima." },
+    { "id": "c7", "emoji": "📺", "titulo": "Maratón de serie coreana", "detalle": "Tú eliges la serie, yo no me quejo (prometido)." },
+    { "id": "c8", "emoji": "🤗", "titulo": "Abrazo de 5 minutos", "detalle": "Sin soltarte, sin celular, solo tú y yo." }
+  ],
+
+  "carta": {
+    "titulo": "Carta secreta para mi cielo",
+    "subtitulo": "Solo aparece cuando no hay internet. Este rincón es solo tuyo.",
+    "parrafos": [
+      "Amor, si estás leyendo esto es porque apagaste el internet o estás en modo avión, y eso me encanta, porque significa que este momento es solo de nosotros dos, sin notificaciones, sin afanes, sin nadie más. Quise esconder esta carta aquí para que fuera como un cofre: algo que encuentras cuando el mundo se queda en silencio. Y antes de cualquier cosa, quiero que sepas que no tienes que responderme nada al instante; léela con calma, cuando quieras, las veces que quieras. Este espacio es tuyo.",
+      "Casi cuatro años, mi vida. A veces me pongo a pensar en todo lo que ha pasado desde ese primer 24 y me parece increíble lo mucho que hemos crecido juntos. Te conocí siendo un niño que no sabía bien qué hacer con tanto cariño, y hoy sigo sin saberlo del todo, pero por lo menos aprendí a programar una app entera para intentar demostrártelo, jaja. Cada línea de este código la escribí pensando en tu sonrisa, en la cara que vas a poner cuando encuentres los secretos, en tus dedos tocando cada botón para ver qué pasa.",
+      "Gracias por las tardes de Parque Norte, por subir conmigo a Santo Domingo, por los días de piscina, por las noches de cartas con tu hermana y Bryan, por dejarme compartir con tu mamá y tu papá y por dejarme ayudarte con Ali. Gracias por cada salchipapa compartida, por cada hamburguesa, por cada sudado de pollo y cada jugo de maracuyá. Parecen cosas pequeñas, pero juntas son la vida más bonita que conozco, y es la vida que quiero seguir construyendo contigo, paso a paso, sin prisa.",
+      "Me gusta todo de ti: cómo te emocionas con las series coreanas, cómo te ríes cuando yo me creo papasote, cómo me dices 'mi programador profesional' aunque los dos sepamos que a veces el programa no funciona a la primera. Me gusta tu ternura, tu fuerza, tu manera de cuidar a los que quieres. Me gusta la persona que eres y la persona que estás llegando a ser, y me siento muy afortunado de poder verlo de cerca.",
+      "Esta Navidad, este 24 de diciembre que además es nuestro mes, quiero regalarte algo que dure: este rincón que vive en tu celular incluso sin señal, con sobres para abrir cuando los necesites, cupones para cobrarme antojos y planes, juegos para cuando estés aburrida y recuerdos que puedes ver donde sea. Mi idea es que, pase lo que pase, abras esto y sientas que estoy ahí contigo, diciéndote al oído lo mucho que te quiero.",
+      "Te amo, mi cielo. Te amo en los días con internet y en los días sin él, en los días de verte y en los días de extrañarte, en los 24 y en los 31, en Nochebuena y en cualquier martes normal. Gracias por elegirme, por tenerme paciencia y por hacer que todo sea más bonito. Lo que viene lo quiero vivir contigo. Y para que conste por escrito, en esta carta oficial y con firma del desarrollador: yo te amo más. 💗"
+    ],
+    "firma": "Con todo mi corazón, tu programador profesional"
+  },
+
+  "mensajesEstrella": [
+    "Pediste un deseo con esta estrella, ¿cierto? El mío ya se cumplió: eres tú. ⭐",
+    "Dato oculto: cada vez que sonríes, en algún servidor del universo se guarda un 'te amo' en caché. 💫",
+    "Esta estrella viajó años luz solo para decirte que eres lo más bonito de mi cielo. 🌠",
+    "Atrapaste una estrella fugaz. Ahora tienes derecho a un abrazo sorpresa extra. ✨"
+  ],
+
+  "quienAmaMas": {
+    "frasesElla": ["¡Yo te amo más! 😤💗", "No no, YO más", "Más que todas las estrellas", "Más que la salchipapa"],
+    "frasesEl": ["Imposible, yo más 😏", "Yo más, y está programado", "Más que God of War II", "Más que el jugo de maracuyá"]
+  },
+
+  "memoria": ["🍟", "🍔", "🍗", "🥤", "🏊", "🃏", "🎮", "🎡"]
+}

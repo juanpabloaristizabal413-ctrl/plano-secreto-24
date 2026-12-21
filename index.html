@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="granate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El Plano Secreto del 24 · Para mi amada Sharay Nicole Valencia</title>
+  <meta name="description" content="Un plano gótico, secreto y offline dibujado a mano para Sharay Nicole Valencia.">
+  <meta name="theme-color" content="#07070a">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/iconos/icono.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/iconos/icono-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Plano del 24">
+
+  <!-- Fuentes locales precargadas (funcionan sin internet) -->
+  <link rel="preload" href="./assets/fuentes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fuentes/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fuentes/unifraktur.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="./css/nucleo.css">
+  <link rel="stylesheet" href="./css/plano.css">
+  <link rel="stylesheet" href="./css/salas.css">
+  <link rel="stylesheet" href="./css/juegos.css">
+</head>
+<body>
+  <a class="visualmente-oculto" href="#vistas">Saltar al contenido</a>
+
+  <!-- ============================ ENTRADA / TELÓN ============================ -->
+  <section id="entrada" class="entrada" aria-label="Bienvenida">
+    <div class="entrada-trazos" id="entrada-trazos" aria-hidden="true"></div>
+    <div class="telon telon-izq" aria-hidden="true"></div>
+    <div class="telon telon-der" aria-hidden="true"></div>
+
+    <div class="entrada-contenido">
+      <p class="cota">Para mi amada · Sharay Nicole Valencia · Proyecto Nº 24 · Escala 1:24</p>
+      <h1 class="entrada-titulo"><span class="gotica" id="entrada-titulo">El Plano Secreto del 24</span></h1>
+      <p class="entrada-sub italica" id="entrada-sub">Para mi amada Sharay Nicole Valencia · Dibujado a mano por tu programador profesional</p>
+
+      <button class="entrada-sello" id="entrada-sello" type="button" aria-label="Sello del 24"></button>
+
+      <div class="contador" id="entrada-contador" aria-live="polite">
+        <div><b data-u="d">00</b><span>días</span></div>
+        <div><b data-u="h">00</b><span>horas</span></div>
+        <div><b data-u="m">00</b><span>min</span></div>
+        <div><b data-u="s">00</b><span>seg</span></div>
+      </div>
+      <p class="mono entrada-meses" id="entrada-meses"></p>
+
+      <p class="entrada-intro" id="entrada-intro"></p>
+
+      <div class="entrada-botones">
+        <button class="btn primario" id="btn-telon" type="button">Levantar el telón</button>
+        <button class="btn" id="btn-abrir-plano" type="button">Abrir el plano</button>
+      </div>
+      <div class="entrada-accesos" id="entrada-accesos" aria-label="Acceso directo a los cuartos"></div>
+    </div>
+  </section>
+
+  <!-- ============================ BARRA SUPERIOR ============================ -->
+  <header class="barra" id="barra">
+    <a class="barra-logo" href="#/planta" id="barra-logo" aria-label="Volver a la planta general"></a>
+    <div class="barra-titulo">
+      <span class="gotica">Plano del 24 · Sharay</span>
+      <span class="mono" id="barra-sala">Planta general</span>
+    </div>
+    <div class="barra-acciones">
+      <button class="estado-red" id="estado-red" type="button" aria-pressed="false" title="Cambiar entre en línea y sin conexión (prueba)">● En línea</button>
+      <button class="btn mini fantasma" id="btn-musica" type="button" aria-label="Reproductor" title="Música">♪</button>
+      <button class="btn mini" id="btn-guardar" type="button" title="Guardar todo para ver sin internet">Guardar</button>
+      <button class="btn mini fantasma" id="btn-instalar" type="button" hidden>Instalar</button>
+    </div>
+    <div class="barra-progreso" id="barra-progreso" hidden><i></i></div>
+  </header>
+
+  <div class="banner-offline" id="banner-offline" hidden role="status">
+    <span class="gotica">Cámara oscura sin señal</span>
+    <span>— Para mi amada Sharay Nicole Valencia · sin apuros ni obligación de responder.</span>
+    <a href="#/camara" class="btn mini">Entrar</a>
+  </div>
+
+  <!-- ============================ VISTAS (CUARTOS) ============================ -->
+  <main id="vistas" class="vistas" tabindex="-1">
+
+    <section class="vista" id="vista-planta" data-sala="planta" aria-labelledby="t-planta">
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-00 · Planta general · Para mi amada Sharay Nicole Valencia</p>
+          <h2 id="t-planta">Recorre los cuartos</h2>
+          <p class="suave italica">Toca un cuarto del plano para entrar. Algunos están escondidos, otros solo aparecen cuando se va la señal.</p>
+        </header>
+        <div class="planta-marco lamina">
+          <div class="planta" id="planta"></div>
+          <div class="cartela" id="cartela-planta"></div>
+        </div>
+        <div class="planta-lista" id="planta-lista"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-carta" data-sala="carta" aria-labelledby="t-carta" hidden>
+      <div class="contenedor angosto">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-01 · Vestíbulo</p>
+          <h2 id="t-carta">Memoria descriptiva</h2>
+        </header>
+        <article class="carta lamina" id="carta"></article>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-rockola" data-sala="rockola" aria-labelledby="t-rockola" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-02 · Rockola</p>
+          <h2 id="t-rockola">Ocho canciones, ocho fichas</h2>
+          <p class="suave italica">Cada canción tiene su propio apartado: dedicatoria, ánimo, momento ideal, un acertijo y su reproductor.</p>
+        </header>
+        <div class="rockola" id="rockola"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-acertijos" data-sala="acertijos" aria-labelledby="t-acertijos" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-03 · Sala de Acertijos</p>
+          <h2 id="t-acertijos">Cerraduras encadenadas</h2>
+          <p class="suave italica">Cada acertijo abre el siguiente, te regala una letra y desbloquea un cupón. Sin prisa: el plano te espera.</p>
+        </header>
+        <div class="acertijos" id="acertijos"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-boveda" data-sala="boveda" aria-labelledby="t-boveda" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-04 · Bóveda</p>
+          <h2 id="t-boveda">Bóveda de archivos</h2>
+          <p class="suave italica">Imágenes, capturas con lupa y comparador, y clips cortos.</p>
+        </header>
+        <div class="boveda" id="boveda"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-juegos" data-sala="juegos" aria-labelledby="t-juegos" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-05 · Taller de Juegos</p>
+          <h2 id="t-juegos">Taller de juegos</h2>
+        </header>
+        <div class="juegos" id="juegos"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-sobres" data-sala="sobres" aria-labelledby="t-sobres" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-06 · Archivo de Sobres</p>
+          <h2 id="t-sobres">Cupones y sobres sellados</h2>
+        </header>
+        <div id="sobres"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-navidad" data-sala="navidad" aria-labelledby="t-navidad" hidden>
+      <div class="contenedor">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-07 · Cuarto de Navidad</p>
+          <h2 id="t-navidad">Tu Navidad soñada</h2>
+        </header>
+        <div id="navidad"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-estudio" data-sala="estudio" aria-labelledby="t-estudio" hidden>
+      <div class="contenedor angosto">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina A-08 · Estudio</p>
+          <h2 id="t-estudio">Respuestas de un clic</h2>
+          <p class="suave italica">Nada es obligatorio. Si te provoca, toca, escribe una línea, y copia el resumen cuando vuelva el internet.</p>
+        </header>
+        <div id="estudio"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="vista-german" data-sala="german" aria-labelledby="t-german" hidden>
+      <div class="contenedor angosto">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina G-24 · Expediente secreto</p>
+          <h2 id="t-german">Archivo de Risas</h2>
+        </header>
+        <div id="german"></div>
+      </div>
+    </section>
+
+    <section class="vista vista-camara" id="vista-camara" data-sala="camara" aria-labelledby="t-camara" hidden>
+      <div class="contenedor angosto">
+        <header class="lamina-cabecera">
+          <p class="cota">Lámina Ø · Cámara oscura · Para mi amada Sharay Nicole Valencia</p>
+          <h2 id="t-camara" class="gotica">Cámara oscura sin señal</h2>
+          <p class="italica">Sin apuros ni obligación de responder.</p>
+        </header>
+        <div id="camara"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ PIE ============================ -->
+  <footer class="pie contenedor" id="pie">
+    <div class="pie-pelea">
+      <p class="mono">Discusión oficial y única</p>
+      <button class="btn" id="btn-quien" type="button">¿Quién ama más?</button>
+      <p class="pie-marcador italica" id="quien-marcador">Toca para pelear (bonito).</p>
+    </div>
+    <div class="pie-inscripcion">
+      <label class="etiqueta" for="inscripcion">Inscripción en la piedra</label>
+      <div class="fila">
+        <input class="campo mono" id="inscripcion" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="palabra clave…">
+        <button class="btn mini" id="btn-inscribir" type="button">Grabar</button>
+      </div>
+    </div>
+    <div class="pie-acciones">
+      <button class="btn mini fantasma" id="btn-logros" type="button">Logros <span id="logros-cuenta">0</span></button>
+      <button class="btn mini fantasma" id="btn-reiniciar" type="button">Reiniciar progreso de prueba</button>
+    </div>
+    <p class="pie-firma mono" id="pie-firma">Para mi amada Sharay Nicole Valencia · Dibujó: tu programador profesional · Revisó: el amor · Aprobó: tú</p>
+  </footer>
+
+  <!-- ============================ DOCK INFERIOR ============================ -->
+  <nav class="dock" id="dock" aria-label="Navegación principal">
+    <a href="#/planta" data-sala="planta"><i data-ico="planta"></i><span>Plano</span></a>
+    <a href="#/rockola" data-sala="rockola"><i data-ico="nota"></i><span>Rockola</span></a>
+    <a href="#/acertijos" data-sala="acertijos"><i data-ico="llave"></i><span>Acertijos</span></a>
+    <a href="#/boveda" data-sala="boveda"><i data-ico="boveda"></i><span>Bóveda</span></a>
+    <button type="button" id="dock-mas" aria-expanded="false"><i data-ico="mas"></i><span>Más</span></button>
+  </nav>
+  <div class="hoja-mas" id="hoja-mas" hidden></div>
+
+  <!-- ============================ CENTRO DE RECURSOS ============================ -->
+  <button class="pestana-recursos" id="pestana-recursos" type="button" aria-controls="panel-recursos" aria-expanded="false">Recursos</button>
+  <aside class="panel-recursos" id="panel-recursos" aria-label="Centro de Recursos y Enlaces" hidden></aside>
+
+  <!-- ============================ LUNA DISCRETA (BITÁCORA) ============================ -->
+  <button class="luna-arquitecto" id="luna-arquitecto" type="button" aria-label="Bitácora del Arquitecto" title=""></button>
+
+  <!-- ============================ CAPAS ============================ -->
+  <div class="mini-reproductor" id="mini-reproductor" hidden></div>
+  <audio id="reproductor" preload="none"></audio>
+  <div class="capa-efectos" id="capa-efectos" aria-hidden="true"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="aviso-file" id="aviso-file" hidden>
+    <h2 class="gotica">Abre el plano con un servidor</h2>
+    <p>Estás viendo el archivo directo (<code>file://</code>). Los navegadores bloquean la lectura de <code>data/plano.json</code> y el Service Worker así.</p>
+    <p>En VS Code: clic derecho sobre <b>index.html</b> → <b>Open with Live Server</b>.</p>
+  </div>
+
+  <noscript>
+    <div class="aviso-file" style="display:block">
+      <h2>El plano necesita JavaScript</h2>
+      <p>Actívalo en el navegador para recorrer los cuartos.</p>
+    </div>
+  </noscript>
+
+  <!-- ============================ SCRIPTS (orden importa) ============================ -->
+  <script src="./js/archivos.js" defer></script>
+  <script src="./js/util.js" defer></script>
+  <script src="./js/estado.js" defer></script>
+  <script src="./js/arte.js" defer></script>
+  <script src="./js/entrada.js" defer></script>
+  <script src="./js/rockola.js" defer></script>
+  <script src="./js/acertijos.js" defer></script>
+  <script src="./js/boveda.js" defer></script>
+  <script src="./js/juegos.js" defer></script>
+  <script src="./js/sobres.js" defer></script>
+  <script src="./js/estudio.js" defer></script>
+  <script src="./js/offline.js" defer></script>
+  <script src="./js/recursos.js" defer></script>
+  <script src="./js/secretos.js" defer></script>
+  <script src="./js/luna-bitacora.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

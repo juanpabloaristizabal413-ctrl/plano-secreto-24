@@ -1,0 +1,132 @@
+/* =====================================================================
+   animaciones.css · aparecer, latidos, nieve, corazones, estrella fugaz
+   ===================================================================== */
+
+/* Aparición escalonada en la portada */
+.aparecer { opacity: 0; transform: translateY(14px); animation: aparecer 900ms cubic-bezier(.2, .8, .2, 1) forwards; }
+.retraso-1 { animation-delay: 150ms; }
+.retraso-2 { animation-delay: 320ms; }
+.retraso-3 { animation-delay: 520ms; }
+@keyframes aparecer { to { opacity: 1; transform: none; } }
+
+/* Elementos que entran al hacer scroll (los marca app.js) */
+.revelar { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .8, .2, 1); }
+.revelar.visible { opacity: 1; transform: none; }
+
+/* Latido del logo */
+.logo__corazon { display: inline-block; animation: latido 1.8s ease-in-out infinite; }
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.18); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+.logo.golpe .logo__corazon { animation: golpe 300ms ease; }
+@keyframes golpe { 50% { transform: scale(1.5) rotate(-10deg); } }
+
+/* Partículas del fondo (nieve + corazoncitos) */
+.fondo-particulas { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particula {
+  position: absolute;
+  top: -5vh;
+  color: var(--particula);
+  opacity: .0;
+  animation: caer linear infinite;
+  will-change: transform;
+}
+@keyframes caer {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: .8; }
+  90% { opacity: .6; }
+  100% { transform: translate3d(var(--deriva, 30px), 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+/* Lluvia de corazones / confeti (capa de efectos) */
+.capa-efectos { position: fixed; inset: 0; pointer-events: none; z-index: 900; overflow: hidden; }
+.efecto {
+  position: absolute;
+  top: -10vh;
+  font-size: var(--tam, 24px);
+  animation: lluvia var(--dur, 3s) cubic-bezier(.3, .6, .4, 1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes lluvia {
+  0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0px), 120vh, 0) rotate(var(--giro, 360deg)); opacity: .2; }
+}
+.efecto--estallido {
+  top: var(--y, 50%);
+  left: var(--x, 50%);
+  animation: estallido 1100ms cubic-bezier(.2, .8, .2, 1) forwards;
+}
+@keyframes estallido {
+  0% { transform: translate(-50%, -50%) scale(.3); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+}
+
+/* Estrella fugaz (huevo de pascua) */
+.estrella-fugaz {
+  position: absolute;
+  z-index: 5;
+  width: 44px; height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: 26px;
+  line-height: 44px;
+  text-align: center;
+  filter: drop-shadow(0 0 10px #fff8c7);
+  animation: fugaz 3.6s linear forwards;
+  cursor: pointer;
+}
+.estrella-fugaz::after {
+  content: "";
+  position: absolute;
+  right: 30px; top: 50%;
+  width: 120px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 199, .9));
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+@keyframes fugaz {
+  0% { transform: translate(-60px, 0) rotate(18deg); opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(100vw + 60px), 140px) rotate(18deg); opacity: 0; }
+}
+
+/* Luna con brillo suave */
+.luna { animation: flotar 6s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-8px); } }
+
+/* Brillo para tarjetas desbloqueadas */
+@keyframes destello {
+  0% { box-shadow: 0 0 0 0 var(--brillo); }
+  100% { box-shadow: 0 0 0 18px transparent; }
+}
+.destello { animation: destello 900ms ease-out 2; }
+
+/* Sacudida suave */
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.sacudir { animation: sacudir 300ms ease 2; }
+
+/* Toasts */
+@keyframes toast-entra { from { transform: translateY(20px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes toast-sale { to { transform: translateY(10px); opacity: 0; } }
+
+/* Respetar a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fondo-particulas, .estrella-fugaz { display: none; }
+  .aparecer, .revelar { opacity: 1; transform: none; }
+}
