@@ -492,6 +492,3 @@
     cont.appendChild(P.el('p', { class: 'suave italica centro', style: 'margin-top:1rem', text: g.nota || '' }));
   };
 })();
-```[cite: 13]
-
-Cuando hagas commit de `js/sobres.js`, dime y te paso **`js/rockola.js`**.
