@@ -7,7 +7,57 @@
   var P = window.P;
   var eventoInstalar = null;
 
-  P.archivos = function () { return window.PLANO_ARCHIVOS || { cacheNucleo: 'plano24-nucleo', cacheMedios: 'plano24-medios-v1', cacheClips: 'plano24-clips-v1', nucleo: [], musica: [], limiteClipMB: 25, reservaLibreMB: 60 }; };
+  P.archivos = function () {
+    return window.PLANO_ARCHIVOS || {
+      cacheNucleo: 'plano24-nucleo',
+      cacheMedios: 'plano24-medios-v1',
+      cacheClips: 'plano24-clips-v1',
+      nucleo: [],
+      musica: [],
+      limiteClipMB: 25,
+      reservaLibreMB: 60
+    };
+  };
+
+  /* ---------- Sonda real de internet (detecta datos sin saldo/salida) ---------- */
+  P.redRealOffline = false;
+  var chequeandoRed = false;
+
+  P.comprobarRedReal = function (silencioso) {
+    if (location.protocol === 'file:' || !('fetch' in window)) { return Promise.resolve(false); }
+    if (navigator.onLine === false) {
+      P.redRealOffline = true;
+      P.actualizarRed();
+      return Promise.resolve(true);
+    }
+    if (chequeandoRed) { return Promise.resolve(P.redRealOffline); }
+    chequeandoRed = true;
+
+    var urlSonda = new URL('./manifest.json?_=' + Date.now(), location.href).href;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 2800);
+
+    return fetch(urlSonda, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      chequeandoRed = false;
+      var sinSalida = !(r && r.ok);
+      var cambio = P.redRealOffline !== sinSalida;
+      P.redRealOffline = sinSalida;
+      if (cambio || !silencioso) { P.actualizarRed(); }
+      return sinSalida;
+    }).catch(function () {
+      clearTimeout(timer);
+      chequeandoRed = false;
+      var cambio = P.redRealOffline !== true;
+      P.redRealOffline = true;
+      if (cambio || !silencioso) { P.actualizarRed(); }
+      return true;
+    });
+  };
 
   /* ---------- ¿Estamos en modo sin señal? ---------- */
   P.modoOffline = function () {
@@ -16,14 +66,19 @@
     if (m === 'online') { return false; }
     if (P.estado && P.estado.vistaPreviaOffline) { return true; }
     if (sessionStorage.getItem('plano24-vista-offline') === '1') { return true; }
-    return navigator.onLine === false;
+    if (navigator.onLine === false) { return true; }
+    return !!P.redRealOffline;
   };
+
   P.activarVistaPreviaOffline = function (si) {
     if (P.estado) {
       P.estado.vistaPreviaOffline = !!si;
       if (typeof P.guardar === 'function') { P.guardar(); }
     }
-    try { if (si) { sessionStorage.setItem('plano24-vista-offline', '1'); } else { sessionStorage.removeItem('plano24-vista-offline'); } } catch (e) {}
+    try {
+      if (si) { sessionStorage.setItem('plano24-vista-offline', '1'); }
+      else { sessionStorage.removeItem('plano24-vista-offline'); }
+    } catch (e) {}
     P.actualizarRed();
   };
 
@@ -92,6 +147,18 @@
     (b.capturas || []).forEach(function (x) { add(x.archivo); });
     (b.clips || []).forEach(function (x) { add(x.poster); });
     (d.acertijos || []).forEach(function (a) { add(a.imagen); });
+
+    (d.sobres || []).forEach(function (s, i) {
+      var idNum = (s && s.id) ? String(s.id).replace(/\D+/g, '') : '';
+      add((s && s.audio) || ('assets/voz/sobre-s' + (idNum || (i + 1)) + '.mp3'));
+    });
+    (d.cupones || []).forEach(function (c) { add(c.audio); });
+    (d.audios || []).forEach(function (a) { add(a.archivo); });
+    var nav = d.navidad || {};
+    add(nav.audioMedianoche);
+    (nav.escenas || []).forEach(function (e) { add(e.audio); });
+    ((d.german && d.german.fichas) || []).forEach(function (f) { add(f.audio); });
+
     return Object.keys(set);
   }
 
@@ -195,10 +262,8 @@
       ]));
     }
 
-    /* Dedicatoria visible en la Cámara Oscura */
     cont.appendChild(P.el('p', { class: 'cota centro', text: 'Para mi amada · Sharay Nicole Valencia' }));
 
-    /* Carta exclusiva */
     var carta = P.el('article', { class: 'carta lamina carta-oscura' }, [
       P.el('p', { class: 'cota izq', text: 'Revelado en cuarto oscuro · Sharay Nicole Valencia' }),
       P.el('h3', { text: co.titulo || 'Carta revelada' })
@@ -207,13 +272,11 @@
     carta.appendChild(P.el('p', { class: 'firma gotica', text: 'Para mi amada Sharay Nicole Valencia · Te amo · tu programador profesional' }));
     cont.appendChild(carta);
 
-    /* Sobres */
     cont.appendChild(P.el('div', { class: 'seccion-titulo' }, [P.el('p', { class: 'cota izq', text: 'Seis sobres lacrados' }), P.el('h3', { text: 'Ábreme cuando…' })]));
     var sobres = P.el('div', {});
     P.sobresLacrados(sobres, true);
     cont.appendChild(sobres);
 
-    /* Canciones guardadas */
     cont.appendChild(P.el('div', { class: 'seccion-titulo' }, [P.el('p', { class: 'cota izq', text: 'Rockola en caché' }), P.el('h3', { text: 'Canciones guardadas' })]));
     var lista = P.el('ul', { class: 'camara-canciones', role: 'list' });
     cont.appendChild(lista);
@@ -236,7 +299,6 @@
       });
     });
 
-    /* Imágenes y capturas guardadas (sin videos ni duplicados) */
     cont.appendChild(P.el('div', { class: 'seccion-titulo' }, [P.el('p', { class: 'cota izq', text: 'Negativos revelados' }), P.el('h3', { text: 'Imágenes y capturas guardadas' })]));
     var galeria = P.el('div', { class: 'camara-galeria' });
     cont.appendChild(galeria);
@@ -265,7 +327,6 @@
       }).catch(function () {});
     }
 
-    /* Acertijos jugables + cápsula */
     cont.appendChild(P.el('div', { class: 'camara-accesos' }, [
       P.el('a', { class: 'btn', href: '#/acertijos', html: P.arte.icono('llave') + ' Jugar acertijos' }),
       P.el('a', { class: 'btn', href: '#/juegos', html: P.arte.icono('dado') + ' Taller de juegos' })
@@ -275,6 +336,14 @@
     P.capsula(caps);
   };
 
-  window.addEventListener('online', P.actualizarRed);
-  window.addEventListener('offline', P.actualizarRed);
+  window.addEventListener('online', function () { P.comprobarRedReal(false); });
+  window.addEventListener('offline', function () { P.redRealOffline = true; P.actualizarRed(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { P.comprobarRedReal(true); }
+  });
+  setInterval(function () {
+    if (!document.hidden && !(P.estado && P.estado.vistaPreviaOffline)) {
+      P.comprobarRedReal(true);
+    }
+  }, 25000);
 })();
