@@ -97,7 +97,6 @@
       ])
     ]));
 
-    /* Revisar si el mp3 existe (sin molestar si no) */
     P.existe(c.archivo).then(function (ok) {
       estadoArchivo.textContent = ok ? 'Archivo listo · ' + c.archivo : 'PON TU CANCIÓN AQUÍ · ' + c.archivo;
       estadoArchivo.classList.toggle('falta', !ok);
@@ -119,10 +118,9 @@
       var cs = P.datos.canciones || [];
       var i = cs.findIndex(function (c) { return actual && c.id === actual.id; });
       sincronizarBoton();
-      if (i >= 0 && i < cs.length - 1) { /* siguiente solo si existe el archivo */ var sig = cs[i + 1]; P.existe(sig.archivo).then(function (ok) { if (ok) { cargar(sig, true); } }); }
+      if (i >= 0 && i < cs.length - 1) { var sig = cs[i + 1]; P.existe(sig.archivo).then(function (ok) { if (ok) { cargar(sig, true); } }); }
     });
     audio.addEventListener('error', function () {
-      /* Respaldo silencioso: sin alertas, solo una nota suave en la ficha */
       if (!actual) { return; }
       var nota = P.$('.ficha-archivo');
       if (nota && P.estado.ultimaCancion === actual.id) {
@@ -136,13 +134,31 @@
 
   function cargar(c, reproducir) {
     actual = c;
-    audio.src = P.ruta(c.archivo);
-    audio.load();
-    if (reproducir) {
-      var p = audio.play();
-      if (p && p.catch) { p.catch(function () { sincronizarBoton(); }); }
+    var url = new URL(P.ruta(c.archivo), location.href).href;
+    audio.preload = 'auto';
+
+    function iniciarSrc(srcFinal) {
+      if (audio.src !== srcFinal) {
+        audio.src = srcFinal;
+        audio.load();
+      }
+      if (reproducir) {
+        var p = audio.play();
+        if (p && p.catch) { p.catch(function () { sincronizarBoton(); }); }
+      }
+      P.rockola.mini();
     }
-    P.rockola.mini();
+
+    if ('caches' in window) {
+      caches.match(url, { ignoreSearch: true }).then(function (resp) {
+        if (resp) {
+          return resp.blob().then(function (bl) { iniciarSrc(URL.createObjectURL(bl)); });
+        }
+        iniciarSrc(url);
+      }).catch(function () { iniciarSrc(url); });
+    } else {
+      iniciarSrc(url);
+    }
   }
 
   function alternar(c) {
@@ -218,7 +234,6 @@
         }).catch(function () {});
       });
     },
-    /* Mini reproductor flotante */
     mini: function () {
       var m = P.$('#mini-reproductor');
       if (!m) { return; }
@@ -242,3 +257,6 @@
     reproducir: function (id) { var c = P.cancion(id); if (c) { mostrar(c.id); alternar(c); } }
   };
 })();
+```[cite: 13]
+
+Cuando hagas commit de `js/rockola.js`, avísame y te paso el último: **`js/app.js`**.
