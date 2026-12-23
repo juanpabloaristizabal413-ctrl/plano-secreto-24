@@ -54,45 +54,67 @@
       if (v) { v.hidden = s !== id; }
     });
     var vista = P.$('#vista-' + id);
-    vista.classList.remove('entrando'); void vista.offsetWidth; vista.classList.add('entrando');
+    if (vista) {
+      vista.classList.remove('entrando'); void vista.offsetWidth; vista.classList.add('entrando');
+    }
 
     if (id !== 'planta') {
       if (!renderUnaVez[id] || !renderizadas[id]) {
         try { P.salas[id](); } catch (e) { console.error('[Plano] Error en el cuarto ' + id, e); }
         renderizadas[id] = true;
       }
-      P.estado.salasVistas[id] = true;
-      P.guardar();
+      if (P.estado) {
+        P.estado.salasVistas = P.estado.salasVistas || {};
+        P.estado.salasVistas[id] = true;
+        P.guardar();
+      }
     } else {
       P.salas.refrescarPlanta();
     }
 
     var info = P.salaInfo(id);
-    P.$('#barra-sala').textContent = id === 'planta' ? 'Planta general' : (info ? info.nombre : id);
+    var barraSala = P.$('#barra-sala');
+    if (barraSala) {
+      barraSala.textContent = id === 'planta' ? 'Planta general' : (info ? info.nombre : id);
+    }
     document.title = (id === 'planta' ? '' : (info ? info.nombre + ' · ' : '')) + 'El Plano Secreto del 24';
     P.$$('#dock [data-sala]').forEach(function (a) { a.classList.toggle('activo', a.dataset.sala === id); a.setAttribute('aria-current', a.dataset.sala === id ? 'page' : 'false'); });
-    P.$('#hoja-mas').hidden = true;
-    P.$('#dock-mas').setAttribute('aria-expanded', 'false');
+    var hojaMas = P.$('#hoja-mas');
+    var dockMas = P.$('#dock-mas');
+    if (hojaMas) { hojaMas.hidden = true; }
+    if (dockMas) { dockMas.setAttribute('aria-expanded', 'false'); }
     P.actualizarRed();
     window.scrollTo(0, 0);
-    if (!P.$('#entrada').hidden && !P.$('#entrada').classList.contains('abriendo')) { return; }
-    P.$('#vistas').focus({ preventScroll: true });
+    var entrada = P.$('#entrada');
+    if (entrada && !entrada.hidden && !entrada.classList.contains('abriendo')) { return; }
+    var vistas = P.$('#vistas');
+    if (vistas) { vistas.focus({ preventScroll: true }); }
   }
   P.ir = function (id) { location.hash = '#/' + id; };
 
   /* ---------- Barra superior ---------- */
   function pintarBarra() {
-    P.$('#barra-logo').innerHTML = P.arte.sello({ texto: '24', semilla: 'logo', tamTexto: 84, yTexto: 128 });
-    P.$('#btn-guardar').addEventListener('click', P.guardarTodo);
-    P.$('#btn-instalar').addEventListener('click', P.instalar);
-    P.$('#btn-musica').addEventListener('click', function () { P.rockola ? P.rockola.alternarActual() : null; });
+    var logo = P.$('#barra-logo');
+    if (logo) {
+      logo.innerHTML = P.arte.sello({ texto: '24', semilla: 'logo', tamTexto: 84, yTexto: 128 });
+    }
+    var btnGuardar = P.$('#btn-guardar');
+    if (btnGuardar) { btnGuardar.addEventListener('click', P.guardarTodo); }
+    var btnInstalar = P.$('#btn-instalar');
+    if (btnInstalar) { btnInstalar.addEventListener('click', P.instalar); }
+    var btnMusica = P.$('#btn-musica');
+    if (btnMusica) {
+      btnMusica.addEventListener('click', function () { P.rockola ? P.rockola.alternarActual() : null; });
+    }
     var estadoRed = P.$('#estado-red');
     if (estadoRed) {
       estadoRed.addEventListener('click', P.alternarModoOffline);
       P.actualizarRed();
     }
-    P.salas.rockola();
-    renderizadas.rockola = true;
+    if (P.salas && P.salas.rockola) {
+      P.salas.rockola();
+      renderizadas.rockola = true;
+    }
   }
 
   /* ---------- Simulador En línea / Sin conexión ---------- */
@@ -126,13 +148,15 @@
   /* ---------- Planta general ---------- */
   function pintarPlanta() {
     var cartela = P.$('#cartela-planta');
-    var cfg = P.datos.config || {};
-    cartela.innerHTML =
-      '<div><span class="mono">Proyecto</span><b class="gotica">El Plano Secreto del 24</b></div>' +
-      '<div><span class="mono">Para</span><b>' + P.esc(cfg.nombreElla || 'mi cielo') + '</b></div>' +
-      '<div><span class="mono">Dibujó</span><b>' + P.esc(cfg.firma || 'Tu programador profesional') + '</b></div>' +
-      '<div><span class="mono">Escala</span><b>1:24</b></div>' +
-      '<div><span class="mono">Fecha</span><b>24 · XII · ' + new Date().getFullYear() + '</b></div>';
+    var cfg = (P.datos && P.datos.config) || {};
+    if (cartela) {
+      cartela.innerHTML =
+        '<div><span class="mono">Proyecto</span><b class="gotica">El Plano Secreto del 24</b></div>' +
+        '<div><span class="mono">Para</span><b>' + P.esc(cfg.nombreElla || 'mi cielo') + '</b></div>' +
+        '<div><span class="mono">Dibujó</span><b>' + P.esc(cfg.firma || 'Tu programador profesional') + '</b></div>' +
+        '<div><span class="mono">Escala</span><b>1:24</b></div>' +
+        '<div><span class="mono">Fecha</span><b>24 · XII · ' + new Date().getFullYear() + '</b></div>';
+    }
     P.salas.refrescarPlanta();
   }
 
@@ -159,6 +183,7 @@
     });
 
     var lista = P.$('#planta-lista');
+    if (!lista) { return; }
     lista.innerHTML = '';
     (P.datos.salas || []).forEach(function (s) {
       var oculto = s.oculto && !P.estado.secretos[s.id];
@@ -174,8 +199,9 @@
 
   /* ---------- Carta principal ---------- */
   P.salas.carta = function () {
-    var c = P.datos.carta || {};
+    var c = (P.datos && P.datos.carta) || {};
     var art = P.$('#carta');
+    if (!art) { return; }
     art.innerHTML = '';
     art.appendChild(P.el('div', { class: 'carta-sello', html: P.arte.sello({ icono: 'carta', semilla: 'carta', leyenda: '· MEMORIA DESCRIPTIVA · PROYECTO 24 ·' }) }));
     art.appendChild(P.el('p', { class: 'cota', text: c.subtitulo || '' }));
@@ -203,12 +229,13 @@
     P.$$('#dock [data-ico]').forEach(function (i) { i.outerHTML = P.arte.icono(i.dataset.ico); });
     var hoja = P.$('#hoja-mas');
     var boton = P.$('#dock-mas');
+    if (!hoja || !boton) { return; }
     boton.addEventListener('click', function () {
       var abrir = hoja.hidden;
       if (abrir) {
         hoja.innerHTML = '';
         hoja.appendChild(P.el('p', { class: 'cota izq', text: 'Todos los cuartos' }));
-        (P.datos.salas || []).forEach(function (s) {
+        ((P.datos && P.datos.salas) || []).forEach(function (s) {
           if (s.oculto && !P.estado.secretos[s.id]) { return; }
           hoja.appendChild(P.el('a', { href: '#/' + s.id, class: P.salaActual === s.id ? 'activo' : '', html: P.arte.icono(s.icono) + '<span>' + P.esc(s.nombre) + '</span>' }));
         });
@@ -223,19 +250,35 @@
 
   /* ---------- Pie ---------- */
   function pintarPie() {
-    P.$('#btn-logros').addEventListener('click', P.mostrarLogros);
-    P.$('#btn-reiniciar').addEventListener('click', function () {
-      P.confirmar('¿Reiniciar progreso de prueba?', 'Borra acertijos resueltos, cupones, sobres abiertos, logros, respuestas, cápsulas y récords de este celular. No borra las canciones ni imágenes guardadas.', 'Reiniciar', function () {
-        P.reiniciarProgreso();
-        document.documentElement.setAttribute('data-tema', 'granate');
-        renderizadas = { rockola: true };
-        P.actualizarLogros();
-        P.salas.refrescarPlanta();
-        P.toast('Progreso reiniciado. El plano está como nuevo.', 'Reinicio');
-        if (P.salaActual && P.salaActual !== 'planta') { P.salas[P.salaActual](); }
+    var btnLogros = P.$('#btn-logros');
+    if (btnLogros) { btnLogros.addEventListener('click', P.mostrarLogros); }
+    var btnReiniciar = P.$('#btn-reiniciar');
+    if (btnReiniciar) {
+      btnReiniciar.addEventListener('click', function () {
+        P.confirmar('¿Reiniciar progreso de prueba?', 'Borra acertijos resueltos, cupones, sobres abiertos, logros, respuestas, cápsulas y récords de este celular. No borra las canciones ni imágenes guardadas.', 'Reiniciar', function () {
+          P.reiniciarProgreso();
+          document.documentElement.setAttribute('data-tema', 'granate');
+          renderizadas = { rockola: true };
+          P.actualizarLogros();
+          P.salas.refrescarPlanta();
+          P.toast('Progreso reiniciado. El plano está como nuevo.', 'Reinicio');
+          if (P.salaActual && P.salaActual !== 'planta') { P.salas[P.salaActual](); }
+        });
       });
-    });
-    var q = P.estado.quien;
-    if (q.tu) { P.$('#quien-marcador').textContent = 'Marcador actual · Tú ' + q.tu + ' — Yo ' + (q.yo + 1); }
+    }
+    var btnLimpiarCache = P.$('#btn-limpiar-cache');
+    if (btnLimpiarCache && P.limpiarTodoCache) {
+      btnLimpiarCache.addEventListener('click', function () {
+        P.confirmar(
+          '¿Limpiar todo el caché y empezar de cero?',
+          'Borra el progreso, el Service Worker, todos los cachés offline, bases locales y recarga la página limpia.',
+          'Limpiar todo',
+          function () { P.limpiarTodoCache(); }
+        );
+      });
+    }
+    var q = P.estado && P.estado.quien;
+    var marcador = P.$('#quien-marcador');
+    if (q && q.tu && marcador) { marcador.textContent = 'Marcador actual · Tú ' + q.tu + ' — Yo ' + (q.yo + 1); }
   }
 })();
