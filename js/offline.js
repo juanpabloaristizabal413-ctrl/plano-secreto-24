@@ -1,6 +1,6 @@
 /* ==========================================================================
    offline.js · Service Worker, estado de red, "Guardar el plano" con barra
-   real, instalación de la PWA y la Cámara Oscura (modo sin señal).
+   real, limpieza total de caché/SW, instalación de la PWA y Cámara Oscura.
    ========================================================================== */
 (function () {
   'use strict';
@@ -85,6 +85,65 @@
   P.espacioLibre = function () {
     if (!navigator.storage || !navigator.storage.estimate) { return Promise.resolve(null); }
     return navigator.storage.estimate().then(function (e) { return (e.quota || 0) - (e.usage || 0); }).catch(function () { return null; });
+  };
+
+  /* ---------- Limpieza total de caché, estado y Service Worker ---------- */
+  var limpiandoTodo = false;
+  P.limpiarTodoCache = function () {
+    if (limpiandoTodo) { return Promise.resolve(); }
+    limpiandoTodo = true;
+
+    try {
+      var audio = P.$('#reproductor');
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      }
+    } catch (e) {}
+
+    try { localStorage.clear(); } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+
+    var tareas = [];
+
+    if ('caches' in window && caches.keys) {
+      tareas.push(
+        caches.keys().then(function (claves) {
+          return Promise.all(claves.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {})
+      );
+    }
+
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      tareas.push(
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }).catch(function () {})
+      );
+    }
+
+    if (indexedDB && indexedDB.databases) {
+      tareas.push(
+        indexedDB.databases().then(function (dbs) {
+          return Promise.all((dbs || []).map(function (db) {
+            if (!db || !db.name) { return Promise.resolve(); }
+            return new Promise(function (resolve) {
+              var req = indexedDB.deleteDatabase(db.name);
+              req.onsuccess = req.onerror = req.onblocked = function () { resolve(); };
+            });
+          }));
+        }).catch(function () {})
+      );
+    }
+
+    return Promise.all(tareas).then(function () {
+      var destino = location.origin + location.pathname + '?limpio=' + Date.now() + '#/planta';
+      location.replace(destino);
+    }).catch(function () {
+      limpiandoTodo = false;
+      location.reload();
+    });
   };
 
   /* ---------- Registro del Service Worker ---------- */
